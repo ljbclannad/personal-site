@@ -1,3 +1,12 @@
+/**
+ * 站点规范域名（统一驱动 metadataBase、Open Graph、robots.txt 与 sitemap.xml）。
+ * 绑定自定义域名后，只需设置环境变量 NEXT_PUBLIC_SITE_URL 或更新下方默认地址即可全局同步。
+ */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  "https://personal-site.ljbclannad.workers.dev"
+).replace(/\/+$/, "");
+
 export interface SocialLink {
   id: string;
   label: string;
@@ -48,7 +57,7 @@ export const profile: Profile = {
   bio: "深耕 Java 后端架构、高可靠异步系统与 Spring AI / ReAct Agent 工程落地；长期聚焦医疗与企业级核心链路，关注事务一致性、权限治理、数据库迁移核查与可观测回归评测。",
   // email: "",
   avatar: {
-    src: "/images/avatar-pixel.jpg",
+    src: "/images/avatar-pixel.png",
     alt: "乐锦波（LeJinBo）的像素风头像，佩戴眼镜、身穿深绿色毛衣",
     width: 1024,
     height: 1024,

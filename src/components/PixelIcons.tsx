@@ -138,6 +138,28 @@ export function PixelArrowLeftIcon({
   );
 }
 
+export function PixelArrowRightIcon({
+  className = "w-3.5 h-3.5",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      fill="currentColor"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect x="6" y="2" width="2" height="2" />
+      <rect x="8" y="4" width="2" height="2" />
+      <rect x="1" y="5" width="10" height="2" />
+      <rect x="8" y="6" width="2" height="2" />
+      <rect x="6" y="8" width="2" height="2" />
+    </svg>
+  );
+}
+
 export function PixelGithubIcon({
   className = "w-4 h-4",
 }: {

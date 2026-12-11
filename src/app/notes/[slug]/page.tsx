@@ -6,6 +6,7 @@ import { formatIsoDate } from "@/lib/format";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PixelArrowLeftIcon } from "@/components/PixelIcons";
+import { NotesBlueprintBg } from "@/components/AtmosphereDecor";
 
 export function generateStaticParams() {
   return getAllNotes().map((note) => ({
@@ -28,6 +29,27 @@ export async function generateMetadata({
   return {
     title: note.title,
     description: note.summary,
+    openGraph: {
+      title: `${note.title} · 乐锦波 LeJinBo`,
+      description: note.summary,
+      type: "article",
+      locale: "zh_CN",
+      publishedTime: note.publishedAt,
+      images: [
+        {
+          url: "/images/og-cover.jpg",
+          width: 1200,
+          height: 630,
+          alt: note.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${note.title} · 乐锦波 LeJinBo`,
+      description: note.summary,
+      images: ["/images/og-cover.jpg"],
+    },
   };
 }
 
@@ -51,28 +73,12 @@ export default async function NoteDetailPage({
     <div className="min-h-dvh flex flex-col">
       <SiteHeader />
 
-      {/* Compact Scenic Pixel Horizon Strip for visual continuity */}
+      {/* Compact Rational Geometric Engineering Blueprint Strip */}
       <div
         aria-hidden="true"
-        className="relative h-28 w-full overflow-hidden border-b-2 border-[var(--border-strong)] sm:h-36"
+        className="relative h-28 w-full overflow-hidden border-b border-[var(--border-divider)] sm:h-36"
       >
-        <img
-          src="/images/hero-bg-light.jpg"
-          alt=""
-          width={2720}
-          height={1530}
-          fetchPriority="high"
-          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-[50%_76%] dark:hidden"
-        />
-        <img
-          src="/images/hero-bg-dark.jpg"
-          alt=""
-          width={2720}
-          height={1530}
-          fetchPriority="high"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[50%_72%] dark:block"
-        />
-        <div className="notes-horizon-fade pointer-events-none absolute inset-0" />
+        <NotesBlueprintBg />
       </div>
 
       <main
@@ -90,7 +96,7 @@ export default async function NoteDetailPage({
         </div>
 
         <article className="pixel-card relative z-10 p-6 sm:p-10">
-          <header className="border-b-2 border-[var(--border-strong)] pb-6">
+          <header className="border-b border-[var(--border-divider)] pb-6">
             <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs tabular-nums text-[var(--ink-secondary)]">
               <span className="font-[family-name:var(--font-pixel)] text-[11px] text-[var(--accent-primary)]">
                 FIELD NOTE
@@ -137,7 +143,7 @@ export default async function NoteDetailPage({
                 ))}
 
                 {section.codeBlock ? (
-                  <figure className="my-5 overflow-hidden border-2 border-[var(--border-strong)] bg-[var(--bg-surface-muted)]">
+                  <figure className="my-5 overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]">
                     <figcaption className="border-b border-[var(--border-subtle)] px-4 py-2 font-mono text-xs text-[var(--ink-secondary)]">
                       {section.codeBlock.caption}
                     </figcaption>
@@ -164,7 +170,7 @@ export default async function NoteDetailPage({
             ))}
 
             {/* Key Takeaways */}
-            <aside className="border-2 border-[var(--border-strong)] bg-[var(--accent-primary-soft)] p-5">
+            <aside className="border border-[var(--accent-primary)]/25 bg-[var(--accent-primary-soft)] p-5">
               <h2 className="font-[family-name:var(--font-pixel)] text-xs text-[var(--accent-primary)]">
                 KEY TAKEAWAYS
               </h2>
