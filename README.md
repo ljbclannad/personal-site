@@ -1,6 +1,6 @@
 # personal-site
 
-乐锦波（LeJinBo / `@ljbclannad`）的个人网站 — 纸感编辑风 × 克制轻像素视觉，支持浅色纸感 / 深色工作台无缝切换，基于 Next.js App Router + Tailwind CSS 构建，支持静态导出并直接部署到 Cloudflare Pages。
+乐锦波（LeJinBo / `@ljbclannad`）的个人网站 — 纸感编辑风 × 克制轻像素视觉，支持浅色纸感 / 深色工作台无缝切换，基于 Next.js App Router + Tailwind CSS 构建，支持静态导出并直接部署到 Cloudflare Workers（Static Assets）或 Cloudflare Pages。
 
 ## 技术栈与结构
 
@@ -47,7 +47,21 @@ npx serve out
 
 > 隐私提示：`src/data/profile.ts` 默认不公开手机号与原始邮箱；如需公开联系邮箱，在 `profile.email` 中取消注释并填入地址即可自动展示。
 
-## Cloudflare Pages 部署配置
+## Cloudflare 部署配置
+
+本项目在 `next.config.ts` 中启用了 `output: "export"` 与 `images: { unoptimized: true }`，构建产物为纯静态目录 `out/`，支持直接部署到 **Cloudflare Workers（Static Assets）** 或 **Cloudflare Pages**。
+
+### Cloudflare Workers（Static Assets）
+
+仓库根目录已提供 `wrangler.jsonc`（指向 `./out` 静态资源目录并启用 `404-page` 与 `auto-trailing-slash`）。在 Cloudflare Dashboard → **Workers & Pages** → **Create** → **Workers** → **Import a repository** 中关联本仓库并按以下参数配置：
+
+- **Build command**：`npm run build`
+- **Deploy command**：`npx wrangler deploy`
+- **Node.js version**：建议环境变量设置 `NODE_VERSION=22`（或 `20`+）
+
+> **注意**：不要使用 `npx opennextjs-cloudflare build`。本项目采用 Next.js 静态导出（`out/`），直接通过 Cloudflare Workers Static Assets 托管静态产物，无需 OpenNext 服务端适配。
+
+### Cloudflare Pages
 
 在 Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** 中关联本仓库，并按以下参数配置：
 
