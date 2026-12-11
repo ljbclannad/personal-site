@@ -17,6 +17,7 @@ import {
   PixelGithubIcon,
 } from "@/components/PixelIcons";
 import {
+  HeroBlueprintBg,
   MarginPixelAccents,
   PixelChapterDivider,
 } from "@/components/AtmosphereDecor";
@@ -61,41 +62,14 @@ export default function HomePage() {
       <SiteHeader />
 
       <main id="main-content" className="w-full flex-1">
-        {/* HERO — Full-bleed Hangzhou Dawn / Midnight Starry Pixel Horizon */}
+        {/* HERO — Rational Swiss-Grid × Bauhaus Geometric Engineering Blueprint */}
         <section
           aria-labelledby="hero-heading"
           className="hero-reveal relative w-full overflow-hidden border-b-2 border-[var(--border-strong)]"
         >
-          {/* Scenic pixel backdrops (swapped cleanly by Light / Dark class) */}
-          <img
-            src="/images/hero-bg-light.jpg"
-            alt=""
-            aria-hidden="true"
-            width={2720}
-            height={1530}
-            fetchPriority="high"
-            className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-bottom dark:hidden"
-          />
-          <img
-            src="/images/hero-bg-dark.jpg"
-            alt=""
-            aria-hidden="true"
-            width={2720}
-            height={1530}
-            fetchPriority="high"
-            className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-bottom dark:block"
-          />
-          {/* Localized readability aura behind hero copy + seamless bottom fade */}
-          <div
-            aria-hidden="true"
-            className="hero-readability-aura pointer-events-none absolute inset-0"
-          />
-          <div
-            aria-hidden="true"
-            className="hero-backdrop-fade pointer-events-none absolute inset-0"
-          />
+          <HeroBlueprintBg />
 
-          <div className="relative z-10 mx-auto max-w-[1060px] px-4 pt-12 pb-20 sm:px-8 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+          <div className="relative z-10 mx-auto max-w-[1060px] px-4 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-20 lg:pt-18 lg:pb-22">
             <div className="grid grid-cols-1 items-start gap-9 lg:grid-cols-12 lg:gap-10">
               {/* Left Editorial Intro */}
               <div className="lg:col-span-7">

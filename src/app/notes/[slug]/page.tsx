@@ -6,6 +6,7 @@ import { formatIsoDate } from "@/lib/format";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PixelArrowLeftIcon } from "@/components/PixelIcons";
+import { NotesBlueprintBg } from "@/components/AtmosphereDecor";
 
 export function generateStaticParams() {
   return getAllNotes().map((note) => ({
@@ -72,28 +73,12 @@ export default async function NoteDetailPage({
     <div className="min-h-dvh flex flex-col">
       <SiteHeader />
 
-      {/* Compact Scenic Pixel Horizon Strip for visual continuity */}
+      {/* Compact Rational Geometric Engineering Blueprint Strip */}
       <div
         aria-hidden="true"
         className="relative h-28 w-full overflow-hidden border-b-2 border-[var(--border-strong)] sm:h-36"
       >
-        <img
-          src="/images/hero-bg-light.jpg"
-          alt=""
-          width={2720}
-          height={1530}
-          fetchPriority="high"
-          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-[50%_76%] dark:hidden"
-        />
-        <img
-          src="/images/hero-bg-dark.jpg"
-          alt=""
-          width={2720}
-          height={1530}
-          fetchPriority="high"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[50%_72%] dark:block"
-        />
-        <div className="notes-horizon-fade pointer-events-none absolute inset-0" />
+        <NotesBlueprintBg />
       </div>
 
       <main

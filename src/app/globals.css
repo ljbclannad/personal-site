@@ -31,9 +31,15 @@
   --shadow-hard: #23211c;
   --dot-grid: rgba(35, 33, 28, 0.12);
   --band-grid-line: rgba(35, 33, 28, 0.05);
-  --ambient-glow-a: rgba(235, 174, 108, 0.18);
-  --ambient-glow-b: rgba(71, 134, 98, 0.13);
-  --hero-scrim-left: rgba(246, 243, 235, 0.68);
+  --ambient-glow-a: rgba(235, 174, 108, 0.14);
+  --ambient-glow-b: rgba(71, 134, 98, 0.11);
+  --blueprint-grid-minor: rgba(31, 91, 62, 0.048);
+  --blueprint-grid-major: rgba(31, 91, 62, 0.1);
+  --geo-line-strong: rgba(31, 91, 62, 0.34);
+  --geo-line-soft: rgba(31, 91, 62, 0.16);
+  --geo-fill-primary: rgba(31, 91, 62, 0.058);
+  --geo-fill-warm: rgba(217, 119, 6, 0.048);
+  --geo-ink-muted: rgba(31, 91, 62, 0.38);
   --diagram-bg: #f8f5ed;
   --diagram-node-bg: #fffdf8;
   --diagram-node-accent-bg: rgba(31, 91, 62, 0.1);
@@ -79,8 +85,14 @@
   --dot-grid: rgba(61, 214, 140, 0.09);
   --band-grid-line: rgba(61, 214, 140, 0.055);
   --ambient-glow-a: rgba(61, 214, 140, 0.08);
-  --ambient-glow-b: rgba(96, 145, 255, 0.12);
-  --hero-scrim-left: rgba(16, 20, 28, 0.56);
+  --ambient-glow-b: rgba(96, 145, 255, 0.11);
+  --blueprint-grid-minor: rgba(61, 214, 140, 0.042);
+  --blueprint-grid-major: rgba(61, 214, 140, 0.095);
+  --geo-line-strong: rgba(61, 214, 140, 0.32);
+  --geo-line-soft: rgba(148, 166, 190, 0.18);
+  --geo-fill-primary: rgba(61, 214, 140, 0.055);
+  --geo-fill-warm: rgba(96, 165, 250, 0.055);
+  --geo-ink-muted: rgba(148, 184, 212, 0.34);
   --diagram-bg: #111824;
   --diagram-node-bg: #182130;
   --diagram-node-accent-bg: rgba(61, 214, 140, 0.12);
@@ -187,32 +199,39 @@
   background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
 }
 
-.hero-backdrop-fade {
+/* Rational Geometric Blueprint Surfaces (Hero & Note Detail Header) */
+.hero-blueprint-surface {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 48% 58% at 88% 48%, var(--ambient-glow-b), transparent 72%),
+    radial-gradient(ellipse 42% 52% at 10% 16%, var(--ambient-glow-a), transparent 72%),
+    linear-gradient(to right, var(--blueprint-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--blueprint-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-grid-minor) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+
+.hero-blueprint-fade {
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    transparent 70%,
-    color-mix(in srgb, var(--bg-canvas) 54%, transparent) 89%,
+    transparent 82%,
+    color-mix(in srgb, var(--bg-canvas) 60%, transparent) 94%,
     var(--bg-canvas) 100%
   );
 }
 
-.hero-readability-aura {
-  background: radial-gradient(
-    ellipse 58% 72% at 26% 40%,
-    var(--hero-scrim-left) 0%,
-    color-mix(in srgb, var(--hero-scrim-left) 46%, transparent) 54%,
-    transparent 84%
-  );
-}
-
-.notes-horizon-fade {
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--bg-canvas) 12%, transparent) 0%,
-    color-mix(in srgb, var(--bg-canvas) 55%, transparent) 66%,
-    var(--bg-canvas) 100%
-  );
+.notes-blueprint-surface {
+  background-color: var(--bg-band-alt);
+  background-image:
+    radial-gradient(ellipse 46% 80% at 16% 90%, var(--ambient-glow-b), transparent 75%),
+    radial-gradient(ellipse 40% 70% at 88% 10%, var(--ambient-glow-a), transparent 75%),
+    linear-gradient(to right, var(--blueprint-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--blueprint-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-grid-minor) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 96px 96px, 96px 96px, 24px 24px, 24px 24px;
 }
 
 /* Tactile Paper × Pixel anchor surfaces */
@@ -362,46 +381,24 @@
   animation: pixel-status-pulse 2.8s ease-in-out infinite;
 }
 
-/* Subtle dark-mode star twinkle */
-@keyframes pixel-star-twinkle {
+/* Subtle drafting-glyph breathing opacity for geometric margin markers */
+@keyframes geo-draft-breathe {
   0%,
   100% {
-    opacity: 0.48;
-    transform: scale(1);
+    opacity: 0.44;
   }
   50% {
-    opacity: 0.16;
-    transform: scale(0.92);
+    opacity: 0.22;
   }
 }
 
-.pixel-twinkle {
-  animation: pixel-star-twinkle 4.6s ease-in-out infinite;
+.geo-breathe {
+  animation: geo-draft-breathe 5.4s ease-in-out infinite;
 }
 
-.pixel-twinkle-slow {
-  animation: pixel-star-twinkle 6.2s ease-in-out infinite;
-  animation-delay: 1.4s;
-}
-
-/* Ultra-slow light-mode pixel cloud drift */
-@keyframes pixel-cloud-drift {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(5px);
-  }
-}
-
-.pixel-drift {
-  animation: pixel-cloud-drift 15s ease-in-out infinite;
-}
-
-.pixel-drift-slow {
-  animation: pixel-cloud-drift 19s ease-in-out infinite;
-  animation-delay: 2.5s;
+.geo-breathe-slow {
+  animation: geo-draft-breathe 7.2s ease-in-out infinite;
+  animation-delay: 1.6s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -411,10 +408,8 @@
 
   .hero-reveal,
   .pixel-pulse,
-  .pixel-twinkle,
-  .pixel-twinkle-slow,
-  .pixel-drift,
-  .pixel-drift-slow {
+  .geo-breathe,
+  .geo-breathe-slow {
     animation: none;
   }
 
