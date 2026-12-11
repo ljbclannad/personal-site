@@ -1,6 +1,6 @@
 # personal-site
 
-乐锦波（LeJinBo / `@ljbclannad`）的个人网站 — 纸感编辑风 × 克制轻像素视觉，支持浅色纸感 / 深色工作台无缝切换，基于 Next.js App Router + Tailwind CSS 构建，支持静态导出并直接部署到 Cloudflare Workers（Static Assets）或 Cloudflare Pages。
+乐锦波（LeJinBo / `@ljbclannad`）的个人网站 — 极简白底工程蓝图 × 克制轻像素视觉，支持浅色极简 / 深色工作台无缝切换，基于 Next.js App Router + Tailwind CSS 构建，支持静态导出并直接部署到 Cloudflare Workers（Static Assets）或 Cloudflare Pages。
 
 ## 技术栈与结构
 
@@ -41,7 +41,7 @@ Hero 与笔记页顶部的几何工程蓝图背景由纯矢量 SVG + CSS 变量�
 
 | 文件路径 | 用途 | 建议比例 / 格式 |
 | --- | --- | --- |
-| `public/images/avatar-pixel.jpg` | Hero 个人像素头像框 | 1:1（如 1024×1024 JPG/PNG） |
+| `public/images/avatar-pixel.png` | Hero 个人像素头像框（透明背景 PNG） | 1:1（如 1024×1024 PNG） |
 | `public/images/og-cover.jpg` | Open Graph / Twitter 社交分享封面图 | 1200×630（1.91:1 JPG/PNG） |
 
 > 隐私提示：`src/data/profile.ts` 默认不公开手机号与原始邮箱；如需公开联系邮箱，在 `profile.email` 中取消注释并填入地址即可自动展示。

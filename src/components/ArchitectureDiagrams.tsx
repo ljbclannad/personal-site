@@ -5,7 +5,7 @@ interface DiagramNodeProps {
   h: number;
   title: string;
   sub: string;
-  tone?: "default" | "primary" | "warm";
+  tone?: "default" | "primary" | "warm" | "info";
   compact?: boolean;
 }
 
@@ -24,19 +24,25 @@ function PixelNode({
       ? "var(--diagram-node-accent-bg)"
       : tone === "warm"
         ? "var(--diagram-node-warm-bg)"
-        : "var(--diagram-node-bg)";
+        : tone === "info"
+          ? "var(--diagram-node-info-bg)"
+          : "var(--diagram-node-bg)";
   const stroke =
     tone === "primary"
       ? "var(--accent-primary)"
       : tone === "warm"
         ? "var(--accent-warm)"
-        : "var(--border-strong)";
+        : tone === "info"
+          ? "var(--diagram-node-info-stroke)"
+          : "var(--border-strong)";
   const dotFill =
     tone === "primary"
       ? "var(--accent-primary)"
       : tone === "warm"
         ? "var(--accent-warm)"
-        : "var(--ink-secondary)";
+        : tone === "info"
+          ? "var(--diagram-node-info-stroke)"
+          : "var(--ink-secondary)";
 
   const cx = x + w / 2;
   const subY = y + (compact ? 17 : 20);
@@ -259,7 +265,15 @@ function DoctorAgentDiagram() {
         <PixelNode x={132} y={14} w={100} h={56} sub="ROUTER" title="两级路由" />
         <PixelArrowRight x1={234} x2={256} y={42} />
 
-        <PixelNode x={258} y={14} w={132} h={56} sub="SNAPSHOT" title="画像/记忆快照" />
+        <PixelNode
+          x={258}
+          y={14}
+          w={132}
+          h={56}
+          sub="SNAPSHOT"
+          title="画像/记忆快照"
+          tone="info"
+        />
         <PixelArrowRight x1={392} x2={414} y={42} accent />
 
         <PixelNode
@@ -317,6 +331,7 @@ function DoctorAgentDiagram() {
           h={50}
           sub="SNAPSHOT"
           title="画像/记忆快照"
+          tone="info"
           compact
         />
         <PixelArrowLeft x1={154} x2={184} y={111} accent />
@@ -405,7 +420,15 @@ function DynamicRbacDiagram() {
         />
         <PixelArrowRight x1={358} x2={390} y={40} />
 
-        <PixelNode x={392} y={12} w={156} h={56} sub="TXN VERSION++" title="事务递增版本" />
+        <PixelNode
+          x={392}
+          y={12}
+          w={156}
+          h={56}
+          sub="TXN VERSION++"
+          title="事务递增版本"
+          tone="info"
+        />
         <PixelArrowRight x1={550} x2={582} y={40} accent />
 
         <PixelNode
@@ -481,6 +504,7 @@ function DynamicRbacDiagram() {
           h={50}
           sub="TXN VERSION++"
           title="事务递增版本"
+          tone="info"
           compact
         />
         <PixelArrowLeft x1={154} x2={184} y={111} accent />
@@ -559,6 +583,7 @@ function ReliableAsyncDiagram() {
           h={56}
           sub="CAS LEASE + VER"
           title="状态机乐观抢占"
+          tone="info"
         />
         <PixelArrowRight x1={450} x2={488} y={42} />
 
@@ -607,6 +632,7 @@ function ReliableAsyncDiagram() {
           h={50}
           sub="CAS LEASE"
           title="状态机乐观抢占"
+          tone="info"
           compact
         />
 

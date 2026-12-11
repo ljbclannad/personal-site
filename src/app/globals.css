@@ -4,62 +4,65 @@
 
 :root {
   color-scheme: light;
-  --bg-canvas: #f6f3eb;
-  --bg-band-alt: #efe8d8;
-  --bg-surface: #fffdf8;
-  --bg-surface-muted: #ebe4d6;
-  --bg-panel-soft: rgba(255, 253, 248, 0.72);
-  --bg-header: rgba(246, 243, 235, 0.9);
-  --bg-polaroid: #faf7f0;
-  --ink-primary: #1c1b18;
-  --ink-secondary: #504c43;
-  --accent-primary: #1f5b3e;
-  --accent-primary-ink: #fffdf8;
-  --accent-primary-soft: rgba(31, 91, 62, 0.1);
-  --btn-primary-bg: #1f5b3e;
-  --btn-primary-hover: #174830;
-  --btn-primary-ink: #fffdf8;
-  --btn-primary-border: #23211c;
-  --accent-warm: #d97706;
-  --accent-warm-ink: #fffdf8;
-  --accent-warm-soft: rgba(217, 119, 6, 0.13);
-  --tag-bg: #e7dfd0;
-  --tag-ink: #38342d;
-  --tag-border: rgba(35, 33, 28, 0.24);
-  --border-strong: #23211c;
-  --border-subtle: rgba(35, 33, 28, 0.2);
-  --shadow-hard: #23211c;
-  --dot-grid: rgba(35, 33, 28, 0.12);
-  --band-grid-line: rgba(35, 33, 28, 0.05);
-  --ambient-glow-a: rgba(235, 174, 108, 0.11);
-  --ambient-glow-b: rgba(71, 134, 98, 0.09);
-  --blueprint-grid-minor: rgba(31, 91, 62, 0.032);
-  --blueprint-grid-major: rgba(31, 91, 62, 0.072);
-  --geo-line-strong: rgba(31, 91, 62, 0.22);
-  --geo-line-soft: rgba(31, 91, 62, 0.11);
-  --geo-fill-primary: rgba(31, 91, 62, 0.025);
-  --geo-fill-warm: rgba(217, 119, 6, 0.022);
-  --geo-ink-muted: rgba(31, 91, 62, 0.34);
-  --code-bg-base: rgba(28, 27, 24, 0.25);
-  --code-bg-keyword: rgba(31, 91, 62, 0.35);
-  --code-bg-type: rgba(180, 93, 6, 0.31);
-  --code-bg-accent: rgba(31, 91, 62, 0.32);
-  --code-bg-gutter: rgba(80, 76, 67, 0.27);
-  --code-bg-comment: rgba(31, 91, 62, 0.27);
-  --code-bg-brace: rgba(31, 91, 62, 0.11);
-  --diagram-bg: #f8f5ed;
-  --diagram-node-bg: #fffdf8;
-  --diagram-node-accent-bg: rgba(31, 91, 62, 0.1);
-  --diagram-node-warm-bg: rgba(217, 119, 6, 0.12);
-  --diagram-line: #49453c;
+  --bg-canvas: #ffffff;
+  --bg-band-alt: #f6f8fa;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f1f5f9;
+  --bg-panel-soft: #f8fafc;
+  --bg-header: rgba(255, 255, 255, 0.9);
+  --bg-polaroid: #f1f5f9;
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --accent-primary: #15803d;
+  --accent-primary-ink: #ffffff;
+  --accent-primary-soft: #ecfdf5;
+  --btn-primary-bg: #15803d;
+  --btn-primary-hover: #166534;
+  --btn-primary-ink: #ffffff;
+  --btn-primary-border: #111827;
+  --accent-warm: #b45309;
+  --accent-warm-ink: #ffffff;
+  --accent-warm-soft: #fffbeb;
+  --tag-bg: #f1f5f9;
+  --tag-ink: #334155;
+  --tag-border: #cbd5e1;
+  --border-strong: #111827;
+  --border-subtle: #e2e8f0;
+  --shadow-hard: #cbd5e1;
+  --shadow-btn: #111827;
+  --dot-grid: rgba(15, 23, 42, 0.065);
+  --band-grid-line: rgba(15, 23, 42, 0.045);
+  --ambient-glow-a: rgba(21, 128, 61, 0.032);
+  --ambient-glow-b: rgba(37, 99, 235, 0.038);
+  --blueprint-grid-minor: rgba(15, 23, 42, 0.03);
+  --blueprint-grid-major: rgba(15, 23, 42, 0.06);
+  --geo-line-strong: rgba(15, 23, 42, 0.17);
+  --geo-line-soft: rgba(15, 23, 42, 0.085);
+  --geo-fill-primary: rgba(21, 128, 61, 0.025);
+  --geo-fill-warm: rgba(37, 99, 235, 0.025);
+  --geo-ink-muted: rgba(71, 85, 105, 0.44);
+  --code-bg-base: rgba(15, 23, 42, 0.24);
+  --code-bg-keyword: rgba(21, 128, 61, 0.36);
+  --code-bg-type: rgba(37, 99, 235, 0.32);
+  --code-bg-accent: rgba(21, 128, 61, 0.34);
+  --code-bg-gutter: rgba(100, 116, 139, 0.3);
+  --code-bg-comment: rgba(71, 85, 105, 0.28);
+  --code-bg-brace: rgba(100, 116, 139, 0.14);
+  --diagram-bg: #f8fafc;
+  --diagram-node-bg: #ffffff;
+  --diagram-node-accent-bg: #ecfdf5;
+  --diagram-node-warm-bg: #fffbeb;
+  --diagram-node-info-bg: #eff6ff;
+  --diagram-node-info-stroke: #1d4ed8;
+  --diagram-line: #475569;
   --domain-backend: #d97706;
-  --domain-backend-soft: rgba(217, 119, 6, 0.07);
+  --domain-backend-soft: rgba(217, 119, 6, 0.04);
   --domain-data: #2563eb;
-  --domain-data-soft: rgba(37, 99, 235, 0.06);
-  --domain-ai: #1f5b3e;
-  --domain-ai-soft: rgba(31, 91, 62, 0.07);
+  --domain-data-soft: rgba(37, 99, 235, 0.045);
+  --domain-ai: #15803d;
+  --domain-ai-soft: rgba(21, 128, 61, 0.045);
   --domain-delivery: #64748b;
-  --domain-delivery-soft: rgba(100, 116, 139, 0.07);
+  --domain-delivery-soft: rgba(100, 116, 139, 0.045);
 }
 
 .dark {
@@ -70,7 +73,7 @@
   --bg-surface-muted: #1e2738;
   --bg-panel-soft: rgba(22, 28, 39, 0.66);
   --bg-header: rgba(16, 20, 28, 0.88);
-  --bg-polaroid: #f6f3eb;
+  --bg-polaroid: #1e293b;
   --ink-primary: #f1f5f9;
   --ink-secondary: #98abc4;
   --accent-primary: #3dd68c;
@@ -89,6 +92,7 @@
   --border-strong: #2d3b52;
   --border-subtle: rgba(148, 166, 190, 0.22);
   --shadow-hard: #070a0f;
+  --shadow-btn: #070a0f;
   --dot-grid: rgba(61, 214, 140, 0.09);
   --band-grid-line: rgba(61, 214, 140, 0.055);
   --ambient-glow-a: rgba(61, 214, 140, 0.06);
@@ -111,6 +115,8 @@
   --diagram-node-bg: #182130;
   --diagram-node-accent-bg: rgba(61, 214, 140, 0.12);
   --diagram-node-warm-bg: rgba(251, 191, 36, 0.12);
+  --diagram-node-info-bg: rgba(96, 165, 250, 0.12);
+  --diagram-node-info-stroke: #60a5fa;
   --diagram-line: #64748b;
   --domain-backend: #fbbf24;
   --domain-backend-soft: rgba(251, 191, 36, 0.06);
@@ -254,7 +260,7 @@
   background-size: 100% 100%, 100% 100%, 22px 22px, 96px 96px;
 }
 
-/* Tactile Paper × Pixel anchor surfaces */
+/* Crisp Editorial × Subtle Pixel anchor surfaces */
 .pixel-card {
   background-color: var(--bg-surface);
   border: 2px solid var(--border-strong);
@@ -288,7 +294,7 @@
 .editorial-spec-sheet {
   background-color: var(--bg-surface);
   border: 1.5px solid var(--border-strong);
-  box-shadow: 2px 2px 0 color-mix(in srgb, var(--shadow-hard) 28%, transparent);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
 }
 
 .editorial-panel {
@@ -302,7 +308,7 @@
   justify-content: center;
   gap: 0.5rem;
   border: 2px solid var(--border-strong);
-  box-shadow: 3px 3px 0 var(--shadow-hard);
+  box-shadow: 3px 3px 0 var(--shadow-btn);
   transition-property: transform, box-shadow, background-color, color, border-color;
   transition-duration: 120ms;
   transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -311,12 +317,12 @@
 
 .pixel-btn:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--shadow-hard);
+  box-shadow: 4px 4px 0 var(--shadow-btn);
 }
 
 .pixel-btn:active {
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--shadow-hard);
+  box-shadow: 1px 1px 0 var(--shadow-btn);
 }
 
 .pixel-btn-primary {

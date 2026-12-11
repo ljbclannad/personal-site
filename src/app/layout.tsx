@@ -59,7 +59,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6F3EB" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
     { media: "(prefers-color-scheme: dark)", color: "#10141C" },
   ],
 };
@@ -75,7 +75,7 @@ const themeInitScript = `
     root.style.colorScheme = isDark ? "dark" : "light";
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute("content", isDark ? "#10141C" : "#F6F3EB");
+      meta.setAttribute("content", isDark ? "#10141C" : "#ffffff");
     }
   } catch (e) {}
 })();
@@ -93,7 +93,7 @@ export default function RootLayout({
       className={`${jetBrainsMono.variable} ${silkscreen.variable}`}
     >
       <head>
-        <meta name="theme-color" content="#F6F3EB" />
+        <meta name="theme-color" content="#ffffff" />
         <link
           rel="preconnect"
           href="https://cdn.jsdelivr.net"

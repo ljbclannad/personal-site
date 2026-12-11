@@ -14,7 +14,7 @@ function applyTheme(theme: Theme) {
   root.style.colorScheme = isDark ? "dark" : "light";
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", isDark ? "#10141C" : "#F6F3EB");
+    meta.setAttribute("content", isDark ? "#10141C" : "#ffffff");
   }
 }
 
@@ -62,7 +62,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={isDark ? "切换到浅色纸感模式" : "切换到深色工作台模式"}
+      aria-label={isDark ? "切换到浅色极简模式" : "切换到深色工作台模式"}
       aria-pressed={isDark}
       className="pixel-btn pixel-btn-secondary px-2.5 py-1.5 text-xs font-medium"
     >
@@ -74,7 +74,7 @@ export function ThemeToggle() {
         )}
       </span>
       <span className="font-[family-name:var(--font-pixel)] text-[11px] tracking-wide">
-        {theme === null ? "THEME" : isDark ? "PAPER" : "DARK"}
+        {theme === null ? "THEME" : isDark ? "LIGHT" : "DARK"}
       </span>
     </button>
   );
