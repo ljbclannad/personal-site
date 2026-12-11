@@ -28,6 +28,27 @@ export async function generateMetadata({
   return {
     title: note.title,
     description: note.summary,
+    openGraph: {
+      title: `${note.title} · 乐锦波 LeJinBo`,
+      description: note.summary,
+      type: "article",
+      locale: "zh_CN",
+      publishedTime: note.publishedAt,
+      images: [
+        {
+          url: "/images/og-cover.jpg",
+          width: 1200,
+          height: 630,
+          alt: note.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${note.title} · 乐锦波 LeJinBo`,
+      description: note.summary,
+      images: ["/images/og-cover.jpg"],
+    },
   };
 }
 

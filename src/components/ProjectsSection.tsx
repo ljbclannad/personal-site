@@ -93,7 +93,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
             <span
               key={tag}
               translate="no"
-              className="bg-[var(--bg-surface-muted)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]"
+              className="editorial-tag"
             >
               {tag}
             </span>

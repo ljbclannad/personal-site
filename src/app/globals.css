@@ -7,25 +7,46 @@
   --bg-canvas: #f6f3eb;
   --bg-band-alt: #efe8d8;
   --bg-surface: #fffdf8;
-  --bg-surface-muted: #efeae0;
-  --bg-header: rgba(246, 243, 235, 0.88);
+  --bg-surface-muted: #ebe4d6;
+  --bg-panel-soft: rgba(255, 253, 248, 0.72);
+  --bg-header: rgba(246, 243, 235, 0.9);
   --bg-polaroid: #faf7f0;
   --ink-primary: #1c1b18;
-  --ink-secondary: #545047;
+  --ink-secondary: #504c43;
   --accent-primary: #1f5b3e;
   --accent-primary-ink: #fffdf8;
   --accent-primary-soft: rgba(31, 91, 62, 0.1);
+  --btn-primary-bg: #1f5b3e;
+  --btn-primary-hover: #174830;
+  --btn-primary-ink: #fffdf8;
+  --btn-primary-border: #23211c;
   --accent-warm: #d97706;
   --accent-warm-ink: #fffdf8;
   --accent-warm-soft: rgba(217, 119, 6, 0.13);
+  --tag-bg: #e7dfd0;
+  --tag-ink: #38342d;
+  --tag-border: rgba(35, 33, 28, 0.24);
   --border-strong: #23211c;
-  --border-subtle: rgba(35, 33, 28, 0.18);
+  --border-subtle: rgba(35, 33, 28, 0.2);
   --shadow-hard: #23211c;
-  --dot-grid: rgba(35, 33, 28, 0.13);
+  --dot-grid: rgba(35, 33, 28, 0.12);
   --band-grid-line: rgba(35, 33, 28, 0.05);
   --ambient-glow-a: rgba(235, 174, 108, 0.18);
   --ambient-glow-b: rgba(71, 134, 98, 0.13);
-  --hero-scrim-left: rgba(246, 243, 235, 0.72);
+  --hero-scrim-left: rgba(246, 243, 235, 0.68);
+  --diagram-bg: #f8f5ed;
+  --diagram-node-bg: #fffdf8;
+  --diagram-node-accent-bg: rgba(31, 91, 62, 0.1);
+  --diagram-node-warm-bg: rgba(217, 119, 6, 0.12);
+  --diagram-line: #49453c;
+  --domain-backend: #d97706;
+  --domain-backend-soft: rgba(217, 119, 6, 0.07);
+  --domain-data: #2563eb;
+  --domain-data-soft: rgba(37, 99, 235, 0.06);
+  --domain-ai: #1f5b3e;
+  --domain-ai-soft: rgba(31, 91, 62, 0.07);
+  --domain-delivery: #64748b;
+  --domain-delivery-soft: rgba(100, 116, 139, 0.07);
 }
 
 .dark {
@@ -33,25 +54,46 @@
   --bg-canvas: #10141c;
   --bg-band-alt: #141c2b;
   --bg-surface: #161c27;
-  --bg-surface-muted: #1d2534;
-  --bg-header: rgba(16, 20, 28, 0.86);
+  --bg-surface-muted: #1e2738;
+  --bg-panel-soft: rgba(22, 28, 39, 0.66);
+  --bg-header: rgba(16, 20, 28, 0.88);
   --bg-polaroid: #f6f3eb;
   --ink-primary: #f1f5f9;
-  --ink-secondary: #94a6be;
-  --accent-primary: #4ade80;
-  --accent-primary-ink: #0b1510;
-  --accent-primary-soft: rgba(74, 222, 128, 0.13);
+  --ink-secondary: #98abc4;
+  --accent-primary: #3dd68c;
+  --accent-primary-ink: #07150f;
+  --accent-primary-soft: rgba(61, 214, 140, 0.12);
+  --btn-primary-bg: #1e825a;
+  --btn-primary-hover: #249669;
+  --btn-primary-ink: #f8fafc;
+  --btn-primary-border: #3bb682;
   --accent-warm: #fbbf24;
   --accent-warm-ink: #1a1306;
   --accent-warm-soft: rgba(251, 191, 36, 0.14);
-  --border-strong: #2b374c;
-  --border-subtle: rgba(148, 166, 190, 0.2);
-  --shadow-hard: #080b10;
-  --dot-grid: rgba(74, 222, 128, 0.1);
-  --band-grid-line: rgba(74, 222, 128, 0.06);
-  --ambient-glow-a: rgba(74, 222, 128, 0.09);
+  --tag-bg: #1e2839;
+  --tag-ink: #cbd5e1;
+  --tag-border: rgba(148, 166, 190, 0.26);
+  --border-strong: #2d3b52;
+  --border-subtle: rgba(148, 166, 190, 0.22);
+  --shadow-hard: #070a0f;
+  --dot-grid: rgba(61, 214, 140, 0.09);
+  --band-grid-line: rgba(61, 214, 140, 0.055);
+  --ambient-glow-a: rgba(61, 214, 140, 0.08);
   --ambient-glow-b: rgba(96, 145, 255, 0.12);
-  --hero-scrim-left: rgba(16, 20, 28, 0.62);
+  --hero-scrim-left: rgba(16, 20, 28, 0.56);
+  --diagram-bg: #111824;
+  --diagram-node-bg: #182130;
+  --diagram-node-accent-bg: rgba(61, 214, 140, 0.12);
+  --diagram-node-warm-bg: rgba(251, 191, 36, 0.12);
+  --diagram-line: #64748b;
+  --domain-backend: #fbbf24;
+  --domain-backend-soft: rgba(251, 191, 36, 0.06);
+  --domain-data: #60a5fa;
+  --domain-data-soft: rgba(96, 165, 250, 0.07);
+  --domain-ai: #4ade80;
+  --domain-ai-soft: rgba(74, 222, 128, 0.06);
+  --domain-delivery: #94a3b8;
+  --domain-delivery-soft: rgba(148, 163, 184, 0.07);
 }
 
 @theme inline {
@@ -102,8 +144,8 @@
   }
 
   ::selection {
-    background-color: var(--accent-primary);
-    color: var(--accent-primary-ink);
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-ink);
   }
 
   a,
@@ -149,18 +191,18 @@
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    transparent 62%,
-    color-mix(in srgb, var(--bg-canvas) 62%, transparent) 84%,
+    transparent 70%,
+    color-mix(in srgb, var(--bg-canvas) 54%, transparent) 89%,
     var(--bg-canvas) 100%
   );
 }
 
 .hero-readability-aura {
   background: radial-gradient(
-    ellipse 64% 78% at 28% 42%,
+    ellipse 58% 72% at 26% 40%,
     var(--hero-scrim-left) 0%,
-    color-mix(in srgb, var(--hero-scrim-left) 55%, transparent) 55%,
-    transparent 86%
+    color-mix(in srgb, var(--hero-scrim-left) 46%, transparent) 54%,
+    transparent 84%
   );
 }
 
@@ -173,7 +215,7 @@
   );
 }
 
-/* Tactile Paper × Pixel surfaces */
+/* Tactile Paper × Pixel anchor surfaces */
 .pixel-card {
   background-color: var(--bg-surface);
   border: 2px solid var(--border-strong);
@@ -190,13 +232,29 @@
 }
 
 .pixel-card-interactive:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0 var(--shadow-hard);
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 5.5px 5.5px 0 var(--shadow-hard);
+}
+
+.pixel-card-interactive:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2.5px 2.5px 0 var(--shadow-hard);
 }
 
 .pixel-sheet {
   background-color: var(--bg-surface);
   border: 2px solid var(--border-strong);
+}
+
+.editorial-spec-sheet {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--shadow-hard) 28%, transparent);
+}
+
+.editorial-panel {
+  background-color: var(--bg-panel-soft);
+  border: 1px solid var(--border-subtle);
 }
 
 .pixel-btn {
@@ -223,8 +281,13 @@
 }
 
 .pixel-btn-primary {
-  background-color: var(--accent-primary);
-  color: var(--accent-primary-ink);
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  border-color: var(--btn-primary-border);
+}
+
+.pixel-btn-primary:hover {
+  background-color: var(--btn-primary-hover);
 }
 
 .pixel-btn-secondary {
@@ -241,12 +304,24 @@
   align-items: center;
   gap: 0.375rem;
   border: 1.5px solid var(--border-strong);
-  background-color: var(--bg-surface-muted);
+  background-color: var(--tag-bg);
   color: var(--ink-primary);
   padding: 0.15rem 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1.3;
+}
+
+.editorial-tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--tag-border);
+  background-color: var(--tag-bg);
+  color: var(--tag-ink);
+  padding: 0.15rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.35;
 }
 
 .pixel-art-render {
@@ -270,12 +345,76 @@
   animation: editorial-fade-in 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+/* Ultra-restrained status pulse (Hero online dot & current role timeline node) */
+@keyframes pixel-status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+}
+
+.pixel-pulse {
+  animation: pixel-status-pulse 2.8s ease-in-out infinite;
+}
+
+/* Subtle dark-mode star twinkle */
+@keyframes pixel-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.16;
+    transform: scale(0.92);
+  }
+}
+
+.pixel-twinkle {
+  animation: pixel-star-twinkle 4.6s ease-in-out infinite;
+}
+
+.pixel-twinkle-slow {
+  animation: pixel-star-twinkle 6.2s ease-in-out infinite;
+  animation-delay: 1.4s;
+}
+
+/* Ultra-slow light-mode pixel cloud drift */
+@keyframes pixel-cloud-drift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+.pixel-drift {
+  animation: pixel-cloud-drift 15s ease-in-out infinite;
+}
+
+.pixel-drift-slow {
+  animation: pixel-cloud-drift 19s ease-in-out infinite;
+  animation-delay: 2.5s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .hero-reveal {
+  .hero-reveal,
+  .pixel-pulse,
+  .pixel-twinkle,
+  .pixel-twinkle-slow,
+  .pixel-drift,
+  .pixel-drift-slow {
     animation: none;
   }
 
@@ -286,7 +425,8 @@
 
   .pixel-btn:hover,
   .pixel-btn:active,
-  .pixel-card-interactive:hover {
+  .pixel-card-interactive:hover,
+  .pixel-card-interactive:active {
     transform: none;
   }
 }

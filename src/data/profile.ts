@@ -1,3 +1,12 @@
+/**
+ * 站点规范域名（统一驱动 metadataBase、Open Graph、robots.txt 与 sitemap.xml）。
+ * 绑定自定义域名后，只需设置环境变量 NEXT_PUBLIC_SITE_URL 或更新下方默认地址即可全局同步。
+ */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  "https://personal-site.ljbclannad.workers.dev"
+).replace(/\/+$/, "");
+
 export interface SocialLink {
   id: string;
   label: string;

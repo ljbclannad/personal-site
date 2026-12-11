@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Silkscreen } from "next/font/google";
+import { SITE_URL } from "@/data/profile";
 import "./globals.css";
 
 const jetBrainsMono = JetBrains_Mono({
@@ -16,20 +17,41 @@ const silkscreen = Silkscreen({
   variable: "--font-silkscreen",
 });
 
+const siteTitle = "乐锦波 LeJinBo — Java 后端 & AI Agent 工程笔记与作品";
+const siteDescription =
+  "杭州 8 年 Java 后端与 AI Agent 应用开发工程师，专注 Java 后端架构、Outbox 高可靠异步系统、Spring AI / ReAct Agent 编排与数据库迁移核查。";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "乐锦波 LeJinBo — Java 后端 & AI Agent 工程笔记与作品",
+    default: siteTitle,
     template: "%s · 乐锦波 LeJinBo",
   },
-  description:
-    "杭州 8 年 Java 后端与 AI Agent 应用开发工程师，专注 Java 后端架构、Outbox 高可靠异步系统、Spring AI / ReAct Agent 编排与数据库迁移核查。",
+  description: siteDescription,
   authors: [{ name: "乐锦波 (LeJinBo)", url: "https://github.com/ljbclannad" }],
   openGraph: {
-    title: "乐锦波 LeJinBo — Java 后端 & AI Agent 工程笔记与作品",
+    title: siteTitle,
     description:
       "深耕 Java 后端架构、高可靠异步系统与 Spring AI / ReAct Agent 工程落地。",
+    url: "/",
+    siteName: "LJB.DEV · 乐锦波",
     type: "website",
     locale: "zh_CN",
+    images: [
+      {
+        url: "/images/og-cover.jpg",
+        width: 1200,
+        height: 630,
+        alt: "LJB.DEV — 乐锦波 Java 后端 & AI Agent 系统工程主页",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description:
+      "深耕 Java 后端架构、高可靠异步系统与 Spring AI / ReAct Agent 工程落地。",
+    images: ["/images/og-cover.jpg"],
   },
 };
 

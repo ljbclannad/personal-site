@@ -93,15 +93,22 @@ export function MarginPixelAccents({
     >
       {variant === "paper" ? (
         <>
-          <PixelSparkle className="absolute top-14 left-6 h-4 w-4 text-[var(--accent-warm)] opacity-45" />
-          <PixelCloudMini className="absolute top-28 right-6 h-5 w-11 text-[var(--accent-primary)] opacity-20" />
-          <PixelSparkle className="absolute right-10 bottom-16 h-3.5 w-3.5 text-[var(--accent-primary)] opacity-35" />
+          {/* Light mode gentle drifting pixel cloud; Dark mode subtle twinkling pixel stars */}
+          <PixelCloudMini className="pixel-drift absolute top-28 right-6 h-5 w-11 text-[var(--accent-primary)] opacity-22 dark:hidden" />
+          <PixelSparkle className="absolute top-14 left-6 h-3.5 w-3.5 text-[var(--accent-warm)] opacity-35 dark:hidden" />
+
+          <PixelSparkle className="pixel-twinkle absolute top-14 left-6 hidden h-4 w-4 text-[var(--accent-warm)] dark:block" />
+          <PixelSparkle className="pixel-twinkle-slow absolute top-32 right-8 hidden h-3 w-3 text-[var(--accent-primary)] dark:block" />
+          <PixelSparkle className="pixel-twinkle absolute right-10 bottom-16 hidden h-3.5 w-3.5 text-[var(--accent-primary)] dark:block" />
         </>
       ) : (
         <>
-          <PixelCloudMini className="absolute top-16 left-5 h-5 w-11 text-[var(--accent-warm)] opacity-22" />
-          <PixelSparkle className="absolute top-24 right-8 h-4 w-4 text-[var(--accent-primary)] opacity-40" />
-          <PixelSparkle className="absolute bottom-20 left-10 h-3.5 w-3.5 text-[var(--accent-warm)] opacity-38" />
+          {/* Light mode gentle drifting pixel cloud; Dark mode subtle twinkling pixel stars */}
+          <PixelCloudMini className="pixel-drift-slow absolute top-16 left-5 h-5 w-11 text-[var(--accent-warm)] opacity-22 dark:hidden" />
+          <PixelSparkle className="absolute bottom-20 right-9 h-3.5 w-3.5 text-[var(--accent-primary)] opacity-30 dark:hidden" />
+
+          <PixelSparkle className="pixel-twinkle-slow absolute top-24 right-8 hidden h-4 w-4 text-[var(--accent-primary)] dark:block" />
+          <PixelSparkle className="pixel-twinkle absolute bottom-20 left-10 hidden h-3.5 w-3.5 text-[var(--accent-warm)] dark:block" />
         </>
       )}
     </div>
