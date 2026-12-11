@@ -67,14 +67,14 @@ function ProjectCard({ project }: { project: ProjectItem }) {
           ) : null}
         </h3>
 
-        <p className="mt-3 max-w-[66ch] text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
+        <p className="mt-3 max-w-[66ch] text-[15px] leading-[1.8] text-[var(--ink-secondary)] sm:text-base">
           {project.summary}
         </p>
 
         {project.highlights.length > 0 ? (
-          <ul className="mt-4 space-y-1.5 text-sm text-[var(--ink-primary)]">
+          <ul className="mt-4 space-y-1.5 text-[15px] text-[var(--ink-primary)]">
             {project.highlights.map((item) => (
-              <li key={item} className="flex items-start gap-2 leading-relaxed">
+              <li key={item} className="flex items-start gap-2 leading-[1.78]">
                 <span
                   className="mt-2 inline-block h-1.5 w-1.5 shrink-0"
                   style={{ backgroundColor: accentVar }}
@@ -145,7 +145,7 @@ function SideProjectFootnote({ project }: { project: ProjectItem }) {
               </span>
             ) : null}
           </h3>
-          <p className="mt-1 text-sm text-[var(--ink-secondary)]">
+          <p className="mt-1 text-[15px] leading-[1.75] text-[var(--ink-secondary)]">
             {project.summary}
           </p>
         </div>

@@ -107,7 +107,7 @@ export default async function NoteDetailPage({
               {note.title}
             </h1>
 
-            <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
+            <p className="mt-3 text-base leading-[1.82] text-[var(--ink-secondary)] sm:text-[17px]">
               {note.subtitle}
             </p>
 
@@ -130,7 +130,7 @@ export default async function NoteDetailPage({
                 {section.paragraphs.map((paragraph) => (
                   <p
                     key={paragraph}
-                    className="max-w-[68ch] text-[15px] leading-[1.9] text-[var(--ink-primary)] sm:text-base"
+                    className="max-w-[68ch] text-base leading-[1.95] text-[var(--ink-primary)] sm:text-[17px]"
                   >
                     {paragraph}
                   </p>
@@ -148,7 +148,7 @@ export default async function NoteDetailPage({
                 ) : null}
 
                 {section.bullets ? (
-                  <ul className="space-y-2.5 pt-1 text-[15px] leading-[1.85] text-[var(--ink-primary)] sm:text-base">
+                  <ul className="space-y-2.5 pt-1 text-base leading-[1.9] text-[var(--ink-primary)] sm:text-[17px]">
                     {section.bullets.map((bullet) => (
                       <li key={bullet} className="flex items-start gap-2.5">
                         <span
@@ -168,7 +168,7 @@ export default async function NoteDetailPage({
               <h2 className="font-[family-name:var(--font-pixel)] text-xs text-[var(--accent-primary)]">
                 KEY TAKEAWAYS
               </h2>
-              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[var(--ink-primary)] sm:text-[15px]">
+              <ul className="mt-3 space-y-2 text-[15px] leading-[1.85] text-[var(--ink-primary)] sm:text-base">
                 {note.takeaways.map((takeaway) => (
                   <li key={takeaway} className="flex items-start gap-2.5">
                     <span

@@ -1,14 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Noto_Sans_SC, Silkscreen } from "next/font/google";
+import { JetBrains_Mono, Silkscreen } from "next/font/google";
 import "./globals.css";
-
-const notoSansSC = Noto_Sans_SC({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-  preload: false,
-  variable: "--font-noto-sans-sc",
-});
 
 const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -76,10 +68,19 @@ export default function RootLayout({
     <html
       lang="zh-CN"
       suppressHydrationWarning
-      className={`${notoSansSC.variable} ${jetBrainsMono.variable} ${silkscreen.variable}`}
+      className={`${jetBrainsMono.variable} ${silkscreen.variable}`}
     >
       <head>
         <meta name="theme-color" content="#F6F3EB" />
+        <link
+          rel="preconnect"
+          href="https://cdn.jsdelivr.net"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css"
+        />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="antialiased">

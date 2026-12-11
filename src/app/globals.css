@@ -55,8 +55,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-noto-sans-sc), "PingFang SC", "Hiragino Sans GB",
-    "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "LXGW WenKai Screen", "Kaiti SC", "STKaiti", -apple-system,
+    BlinkMacSystemFont, "PingFang SC", serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
     Monaco, Consolas, monospace;
   --font-pixel: var(--font-silkscreen), var(--font-jetbrains-mono), monospace;
@@ -86,7 +86,9 @@
     background-size: 100% 100%, 100% 100%, 22px 22px;
     color: var(--ink-primary);
     font-family: var(--font-sans);
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 1.8;
+    font-synthesis-weight: auto;
     overflow-x: hidden;
     text-rendering: optimizeLegibility;
   }
@@ -96,7 +98,7 @@
   h3,
   h4 {
     text-wrap: balance;
-    letter-spacing: -0.015em;
+    letter-spacing: 0.005em;
   }
 
   ::selection {

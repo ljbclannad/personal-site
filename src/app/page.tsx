@@ -84,7 +84,7 @@ export default function HomePage() {
                   </span>
                 </h1>
 
-                <p className="mt-5 max-w-[54ch] text-base leading-[1.85] font-medium text-[var(--ink-primary)]/85 sm:text-[17px]">
+                <p className="mt-5 max-w-[54ch] text-[17px] leading-[1.9] text-[var(--ink-primary)]/90 sm:text-[18px]">
                   {profile.bio}
                 </p>
 
@@ -126,7 +126,7 @@ export default function HomePage() {
                       <p className="font-mono text-xs font-semibold text-[var(--accent-primary)]">
                         {area.label}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                      <p className="mt-1 text-[13px] leading-[1.7] text-[var(--ink-secondary)]">
                         {area.detail}
                       </p>
                     </div>
@@ -265,7 +265,7 @@ export default function HomePage() {
                       <h3 className="mt-3 text-xl font-bold leading-snug text-[var(--ink-primary)]">
                         {study.title}
                       </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      <p className="mt-2.5 text-[15px] leading-[1.8] text-[var(--ink-secondary)]">
                         {study.summary}
                       </p>
                     </div>
@@ -287,7 +287,7 @@ export default function HomePage() {
                       <h4 className="font-mono text-xs font-semibold text-[var(--ink-secondary)]">
                         业务背景与挑战
                       </h4>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-primary)]">
+                      <p className="mt-1.5 text-[15px] leading-[1.82] text-[var(--ink-primary)]">
                         {study.challenge}
                       </p>
                     </div>
@@ -296,7 +296,7 @@ export default function HomePage() {
                       <h4 className="font-mono text-xs font-semibold text-[var(--ink-secondary)]">
                         关键方案与治理机制
                       </h4>
-                      <ul className="mt-2 space-y-2 text-sm leading-relaxed text-[var(--ink-primary)]">
+                      <ul className="mt-2 space-y-2 text-[15px] leading-[1.82] text-[var(--ink-primary)]">
                         {study.architecture.map((point) => (
                           <li key={point} className="flex items-start gap-2.5">
                             <span
@@ -425,7 +425,7 @@ export default function HomePage() {
                       </time>
                     </div>
 
-                    <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    <ul className="mt-3 space-y-1.5 text-[15px] leading-[1.8] text-[var(--ink-secondary)]">
                       {item.highlights.map((highlight) => (
                         <li key={highlight} className="flex items-start gap-2">
                           <span
@@ -504,7 +504,7 @@ export default function HomePage() {
                         {note.title}
                       </h3>
 
-                      <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      <p className="mt-2 max-w-[66ch] text-[15px] leading-[1.82] text-[var(--ink-secondary)]">
                         {note.summary}
                       </p>
                     </div>

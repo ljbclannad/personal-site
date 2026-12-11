@@ -5,7 +5,7 @@
 ## 技术栈与结构
 
 - **框架**：Next.js（App Router, TypeScript, `output: "export"`）
-- **样式**：Tailwind CSS v4 + CSS 变量主题系统（内置 `<head>` 防闪烁脚本）
+- **样式与字体**：Tailwind CSS v4 + CSS 变量主题系统（内置 `<head>` 防闪烁脚本），中文正文与标题采用霞鹜文楷屏幕版（`LXGW WenKai Screen`），代码与元数据采用 `JetBrains Mono`，微标点缀采用 `Silkscreen`
 - **内容与数据分层**：
   - `src/data/profile.ts`：个人简介、社交链接、可选邮箱槽位（默认留空保护隐私）与像素资源路径
   - `src/data/projects.ts`：开源项目与独立作品列表（支持类别筛选与 URL 参数同步）
