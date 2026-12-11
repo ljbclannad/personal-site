@@ -126,7 +126,7 @@ export function SiteHeader() {
 
   return (
     <header
-      className="sticky top-0 z-40 border-b-2 border-[var(--border-strong)] backdrop-blur-sm"
+      className="sticky top-0 z-40 border-b border-[var(--border-divider)] backdrop-blur-sm"
       style={{ backgroundColor: "var(--bg-header)" }}
     >
       <div className="mx-auto flex max-w-[1060px] items-center justify-between gap-3 px-4 py-3 sm:px-8">
@@ -135,7 +135,7 @@ export function SiteHeader() {
           className="group inline-flex items-center gap-2.5 text-[var(--ink-primary)] transition-colors duration-150 hover:text-[var(--accent-primary)]"
           aria-label="返回乐锦波个人主页"
         >
-          <span className="flex h-8 w-8 items-center justify-center border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-[2px_2px_0_var(--shadow-hard)] transition-transform duration-150 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+          <span className="flex h-8 w-8 items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-[2px_2px_0_var(--shadow-hard)] transition-transform duration-150 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
             <PixelTerminalMark className="h-4 w-4" />
           </span>
           <span className="flex items-baseline gap-2">
@@ -222,7 +222,7 @@ export function SiteHeader() {
       <div
         aria-hidden="true"
         data-reading-progress={Math.round(progress * 100)}
-        className="pointer-events-none absolute right-0 -bottom-[2px] left-0 h-[2px] overflow-hidden bg-transparent"
+        className="pointer-events-none absolute right-0 -bottom-[1px] left-0 h-[2px] overflow-hidden bg-transparent"
       >
         <div
           className="h-full w-full origin-left bg-[var(--accent-primary)]"

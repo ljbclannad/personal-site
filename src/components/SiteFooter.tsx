@@ -7,11 +7,11 @@ import {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t-2 border-[var(--border-strong)] bg-[var(--bg-surface)]">
+    <footer className="border-t border-[var(--border-divider)] bg-[var(--bg-surface)]">
       <div className="mx-auto max-w-[1060px] px-4 py-9 sm:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-[var(--border-strong)] bg-[var(--bg-surface-muted)] text-[var(--ink-primary)] shadow-[2px_2px_0_var(--shadow-hard)]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-surface-muted)] text-[var(--ink-primary)] shadow-[2px_2px_0_var(--shadow-hard)]">
               <PixelTerminalMark className="h-4 w-4" />
             </span>
             <div>

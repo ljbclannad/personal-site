@@ -65,7 +65,7 @@ export default function HomePage() {
         {/* HERO — Rational Swiss-Grid × Bauhaus Geometric Engineering Blueprint */}
         <section
           aria-labelledby="hero-heading"
-          className="hero-reveal relative w-full overflow-hidden border-b-2 border-[var(--border-strong)]"
+          className="hero-reveal relative w-full overflow-hidden border-b border-[var(--border-divider)]"
         >
           <HeroBlueprintBg />
 
@@ -73,7 +73,7 @@ export default function HomePage() {
             <div className="grid grid-cols-1 items-start gap-9 lg:grid-cols-12 lg:gap-10">
               {/* Left Editorial Intro */}
               <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 border-2 border-[var(--border-strong)] bg-[var(--bg-surface)]/95 px-3 py-1 text-xs font-medium text-[var(--ink-primary)] shadow-[2px_2px_0_var(--shadow-hard)] backdrop-blur-[2px]">
+                <div className="inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 px-3 py-1 text-xs font-medium text-[var(--ink-primary)] backdrop-blur-[2px]">
                   <span
                     className="inline-block h-2 w-2 shrink-0 bg-[var(--accent-primary)]"
                     aria-hidden="true"
@@ -149,9 +149,9 @@ export default function HomePage() {
               {/* Right Engineering Dossier Stack (Signature Anchor Cards) */}
               <div className="flex flex-col gap-4 lg:col-span-5">
                 {/* Avatar Profile Card with pulsing online status & subtle hover lift */}
-                <div className="pixel-card bg-[var(--bg-surface)]/95 p-3.5 backdrop-blur-[2px] transition-[transform,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--shadow-hard)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                <div className="pixel-card bg-[var(--bg-surface)]/95 p-3.5 backdrop-blur-[2px] transition-[transform,box-shadow,border-color] duration-150 ease-out hover:-translate-y-0.5 hover:border-[var(--border-hover)] hover:shadow-[3px_3px_0_var(--shadow-hover)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                   <div className="flex items-center gap-4">
-                    <div className="shrink-0 border-2 border-[var(--border-strong)] bg-[var(--bg-polaroid)] p-1">
+                    <div className="shrink-0 border border-[var(--border-strong)] bg-[var(--bg-polaroid)] p-1">
                       <img
                         src={profile.avatar.src}
                         alt={profile.avatar.alt}
@@ -208,7 +208,7 @@ export default function HomePage() {
                   aria-label="核心工程栈快照"
                   className="pixel-card overflow-hidden bg-[var(--bg-surface)]/95 backdrop-blur-[2px]"
                 >
-                  <div className="flex items-center justify-between border-b-2 border-[var(--border-strong)] bg-[var(--bg-surface-muted)] px-3.5 py-2">
+                  <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] px-3.5 py-2">
                     <span
                       translate="no"
                       className="font-[family-name:var(--font-pixel)] text-[11px] font-bold text-[var(--accent-primary)]"
@@ -264,7 +264,7 @@ export default function HomePage() {
         >
           <MarginPixelAccents variant="linen" section="case-studies" />
           <div className="relative z-10 mx-auto max-w-[1060px] px-4 sm:px-8">
-            <div className="border-b-2 border-[var(--border-strong)] pb-4">
+            <div className="border-b border-[var(--border-divider)] pb-4">
               <p className="font-[family-name:var(--font-pixel)] text-xs text-[var(--accent-primary)]">
                 ARCHITECTURE &amp; SYSTEMS
               </p>
@@ -288,7 +288,7 @@ export default function HomePage() {
                   <div className="grid grid-cols-1 gap-6 p-5 sm:p-6 lg:grid-cols-12">
                     <div className="flex flex-col justify-between lg:col-span-5 lg:border-r lg:border-[var(--border-subtle)] lg:pr-6">
                       <div>
-                        <span className="inline-block border border-[var(--border-strong)] bg-[var(--accent-primary-soft)] px-2.5 py-0.5 font-mono text-xs font-medium text-[var(--accent-primary)]">
+                        <span className="inline-block border border-[var(--accent-primary)]/25 bg-[var(--accent-primary-soft)] px-2.5 py-0.5 font-mono text-xs font-medium text-[var(--accent-primary)]">
                           {study.domain}
                         </span>
                         <h3 className="mt-3 text-xl font-bold leading-snug text-[var(--ink-primary)]">
@@ -352,7 +352,7 @@ export default function HomePage() {
         >
           <MarginPixelAccents variant="paper" section="skills" />
           <div className="relative z-10 mx-auto max-w-[1060px] px-4 sm:px-8">
-            <div className="border-b-2 border-[var(--border-strong)] pb-4">
+            <div className="border-b border-[var(--border-divider)] pb-4">
               <p className="font-[family-name:var(--font-pixel)] text-xs text-[var(--accent-primary)]">
                 TECH STACK
               </p>
@@ -419,7 +419,7 @@ export default function HomePage() {
         >
           <MarginPixelAccents variant="linen" section="experience" />
           <div className="relative z-10 mx-auto max-w-[1060px] px-4 sm:px-8">
-            <div className="border-b-2 border-[var(--border-strong)] pb-4">
+            <div className="border-b border-[var(--border-divider)] pb-4">
               <p className="font-[family-name:var(--font-pixel)] text-xs text-[var(--accent-primary)]">
                 TIMELINE · 2018–2026
               </p>
@@ -431,7 +431,7 @@ export default function HomePage() {
               </h2>
             </div>
 
-            <ol className="relative mt-8 before:absolute before:top-4 before:bottom-4 before:left-[7px] before:w-[1.5px] before:bg-[var(--border-subtle)]">
+            <ol className="relative mt-8 before:absolute before:top-4 before:bottom-4 before:left-[7px] before:w-px before:bg-[var(--border-divider)]">
               {experiences.map((item, index) => (
                 <li
                   key={item.id}
@@ -454,7 +454,7 @@ export default function HomePage() {
                   ) : (
                     <span
                       aria-hidden="true"
-                      className="absolute top-8.5 left-[2.5px] h-2.5 w-2.5 rotate-45 border-[1.5px] border-[var(--border-strong)] bg-[var(--bg-band-alt)]"
+                      className="absolute top-8.5 left-[2.5px] h-2.5 w-2.5 rotate-45 border border-[var(--border-hover)] bg-[var(--bg-band-alt)]"
                     />
                   )}
 
@@ -530,7 +530,7 @@ export default function HomePage() {
         >
           <MarginPixelAccents variant="paper" section="notes" />
           <div className="relative z-10 mx-auto max-w-[1060px] px-4 sm:px-8">
-            <div className="border-b-2 border-[var(--border-strong)] pb-4">
+            <div className="border-b border-[var(--border-divider)] pb-4">
               <p className="font-[family-name:var(--font-pixel)] text-xs text-[var(--accent-primary)]">
                 FIELD NOTES
               </p>

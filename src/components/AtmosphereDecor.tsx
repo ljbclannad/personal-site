@@ -8,12 +8,12 @@ export function PixelChapterDivider({
   return (
     <div
       aria-hidden="true"
-      className="relative z-10 w-full border-y-2 border-[var(--border-strong)] bg-[var(--bg-surface)]"
+      className="relative z-10 w-full border-y border-[var(--border-divider)] bg-[var(--bg-surface)]"
     >
       <div className="mx-auto flex max-w-[1060px] items-center justify-between px-4 py-1.5 sm:px-8">
         <div className="flex items-center gap-1">
           <span className="h-1.5 w-1.5 bg-[var(--accent-primary)]" />
-          <span className="h-1.5 w-3 bg-[var(--border-strong)] opacity-35" />
+          <span className="h-1.5 w-3 bg-[var(--border-hover)] opacity-45" />
           <span className="h-1.5 w-1.5 bg-[var(--accent-warm)]" />
         </div>
 
@@ -23,15 +23,15 @@ export function PixelChapterDivider({
           </span>
         ) : (
           <div className="flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 bg-[var(--border-strong)] opacity-30" />
+            <span className="h-1.5 w-1.5 bg-[var(--border-hover)] opacity-40" />
             <span className="h-2 w-2 bg-[var(--accent-primary)]" />
-            <span className="h-1.5 w-1.5 bg-[var(--border-strong)] opacity-30" />
+            <span className="h-1.5 w-1.5 bg-[var(--border-hover)] opacity-40" />
           </div>
         )}
 
         <div className="flex items-center gap-1">
           <span className="h-1.5 w-1.5 bg-[var(--accent-warm)]" />
-          <span className="h-1.5 w-3 bg-[var(--border-strong)] opacity-35" />
+          <span className="h-1.5 w-3 bg-[var(--border-hover)] opacity-45" />
           <span className="h-1.5 w-1.5 bg-[var(--accent-primary)]" />
         </div>
       </div>

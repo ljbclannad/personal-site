@@ -31,18 +31,18 @@ function PixelNode({
     tone === "primary"
       ? "var(--accent-primary)"
       : tone === "warm"
-        ? "var(--accent-warm)"
+        ? "var(--diagram-node-warm-stroke)"
         : tone === "info"
           ? "var(--diagram-node-info-stroke)"
-          : "var(--border-strong)";
+          : "var(--diagram-node-border)";
   const dotFill =
     tone === "primary"
       ? "var(--accent-primary)"
       : tone === "warm"
-        ? "var(--accent-warm)"
+        ? "var(--diagram-node-warm-stroke)"
         : tone === "info"
           ? "var(--diagram-node-info-stroke)"
-          : "var(--ink-secondary)";
+          : "var(--diagram-line)";
 
   const cx = x + w / 2;
   const subY = y + (compact ? 17 : 20);
@@ -50,17 +50,16 @@ function PixelNode({
 
   return (
     <g>
-      {/* Crisp 2px pixel drop offset */}
+      {/* Subtle 1.5px pixel drop offset */}
       <rect
-        x={x + 2}
-        y={y + 2}
+        x={x + 1.5}
+        y={y + 1.5}
         width={w}
         height={h}
-        fill="var(--shadow-hard)"
-        opacity="0.22"
+        fill="var(--diagram-node-shadow)"
         shapeRendering="crispEdges"
       />
-      {/* Main pixel node */}
+      {/* Main pixel node with crisp 1px harmonized stroke */}
       <rect
         x={x}
         y={y}
@@ -68,7 +67,7 @@ function PixelNode({
         height={h}
         fill={fill}
         stroke={stroke}
-        strokeWidth="1.5"
+        strokeWidth="1"
         shapeRendering="crispEdges"
       />
       {/* Corner pixel accent */}
@@ -449,7 +448,7 @@ function DynamicRbacDiagram() {
           d="M 854 70 L 854 88 L 662 88 L 662 72"
           fill="none"
           stroke="var(--accent-primary)"
-          strokeWidth="1.5"
+          strokeWidth="1"
           strokeDasharray="4 3"
           opacity="0.7"
         />

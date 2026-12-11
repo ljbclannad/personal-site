@@ -36,10 +36,11 @@ function ProjectCard({ project }: { project: ProjectItem }) {
       <div>
         <div className="mb-2.5 flex flex-wrap items-center gap-2">
           <span
-            className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] px-2 py-0.5 font-mono text-[11px] font-medium"
+            className="inline-flex items-center gap-1.5 border px-2 py-0.5 font-mono text-[11px] font-medium"
             style={{
               backgroundColor: accentSoftVar,
               color: accentVar,
+              borderColor: `color-mix(in srgb, ${accentVar} 28%, transparent)`,
             }}
           >
             <span
@@ -123,7 +124,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
 
 function SideProjectFootnote({ project }: { project: ProjectItem }) {
   return (
-    <article className="md:col-span-2 border-2 border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-5 py-4 transition-colors duration-150 hover:border-[var(--border-strong)]">
+    <article className="md:col-span-2 border border-dashed border-[var(--border-subtle)] bg-[var(--bg-panel-soft)] px-5 py-4 transition-colors duration-150 hover:border-[var(--border-hover)]">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -157,7 +158,7 @@ function SideProjectFootnote({ project }: { project: ProjectItem }) {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+              className="inline-flex items-center gap-1 border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] transition-colors duration-150 hover:border-[var(--border-hover)] hover:text-[var(--ink-primary)]"
             >
               <span>{link.label}</span>
               <PixelExternalIcon className="h-3 w-3" />
@@ -208,7 +209,7 @@ export function ProjectsSection() {
     >
       <MarginPixelAccents variant="paper" section="projects" />
       <div className="relative z-10 mx-auto max-w-[1060px] px-4 sm:px-8">
-        <div className="flex flex-col justify-between gap-4 border-b-2 border-[var(--border-strong)] pb-4 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-divider)] pb-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-[family-name:var(--font-pixel)] text-xs text-[var(--accent-primary)]">
               OPEN SOURCE &amp; TOOLS
