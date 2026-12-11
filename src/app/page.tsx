@@ -262,7 +262,7 @@ export default function HomePage() {
           aria-labelledby="case-studies-heading"
           className="band-linen scroll-mt-20 py-14 sm:py-16"
         >
-          <MarginPixelAccents variant="linen" />
+          <MarginPixelAccents variant="linen" section="case-studies" />
           <div className="relative z-10 mx-auto max-w-[1060px] px-4 sm:px-8">
             <div className="border-b-2 border-[var(--border-strong)] pb-4">
               <p className="font-[family-name:var(--font-pixel)] text-xs text-[var(--accent-primary)]">
@@ -350,7 +350,7 @@ export default function HomePage() {
           aria-labelledby="skills-heading"
           className="band-paper scroll-mt-20 py-14 sm:py-16"
         >
-          <MarginPixelAccents variant="paper" />
+          <MarginPixelAccents variant="paper" section="skills" />
           <div className="relative z-10 mx-auto max-w-[1060px] px-4 sm:px-8">
             <div className="border-b-2 border-[var(--border-strong)] pb-4">
               <p className="font-[family-name:var(--font-pixel)] text-xs text-[var(--accent-primary)]">
@@ -417,7 +417,7 @@ export default function HomePage() {
           aria-labelledby="experience-heading"
           className="band-linen scroll-mt-20 py-14 sm:py-16"
         >
-          <MarginPixelAccents variant="linen" />
+          <MarginPixelAccents variant="linen" section="experience" />
           <div className="relative z-10 mx-auto max-w-[1060px] px-4 sm:px-8">
             <div className="border-b-2 border-[var(--border-strong)] pb-4">
               <p className="font-[family-name:var(--font-pixel)] text-xs text-[var(--accent-primary)]">
@@ -528,7 +528,7 @@ export default function HomePage() {
           aria-labelledby="notes-heading"
           className="band-paper scroll-mt-20 py-14 sm:py-16"
         >
-          <MarginPixelAccents variant="paper" />
+          <MarginPixelAccents variant="paper" section="notes" />
           <div className="relative z-10 mx-auto max-w-[1060px] px-4 sm:px-8">
             <div className="border-b-2 border-[var(--border-strong)] pb-4">
               <p className="font-[family-name:var(--font-pixel)] text-xs text-[var(--accent-primary)]">

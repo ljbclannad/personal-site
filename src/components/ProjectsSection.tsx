@@ -206,7 +206,7 @@ export function ProjectsSection() {
       aria-labelledby="projects-heading"
       className="band-paper scroll-mt-20 py-14 sm:py-16"
     >
-      <MarginPixelAccents variant="paper" />
+      <MarginPixelAccents variant="paper" section="projects" />
       <div className="relative z-10 mx-auto max-w-[1060px] px-4 sm:px-8">
         <div className="flex flex-col justify-between gap-4 border-b-2 border-[var(--border-strong)] pb-4 sm:flex-row sm:items-end">
           <div>

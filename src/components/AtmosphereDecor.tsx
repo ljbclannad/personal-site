@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export function PixelChapterDivider({
   label,
 }: {
@@ -37,24 +39,55 @@ export function PixelChapterDivider({
   );
 }
 
+/** Syntax-tinted monospace line helper for code-first engineering backdrops */
+function CodeLine({
+  num,
+  children,
+}: {
+  num: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="flex items-baseline gap-3 whitespace-pre leading-[1.68]">
+      <span className="w-5 shrink-0 select-none text-right tabular-nums text-[var(--code-bg-gutter)]">
+        {num}
+      </span>
+      <span>{children}</span>
+    </div>
+  );
+}
+
+function Kw({ children }: { children: ReactNode }) {
+  return <span className="text-[var(--code-bg-keyword)]">{children}</span>;
+}
+
+function Ty({ children }: { children: ReactNode }) {
+  return <span className="text-[var(--code-bg-type)]">{children}</span>;
+}
+
+function Ann({ children }: { children: ReactNode }) {
+  return <span className="text-[var(--code-bg-accent)]">{children}</span>;
+}
+
+function Cmt({ children }: { children: ReactNode }) {
+  return <span className="text-[var(--code-bg-comment)]">{children}</span>;
+}
+
 /**
- * Rational Swiss-grid × Bauhaus geometric × software-engineering blueprint backdrop
- * for the Hero section. Pure crisp SVG + CSS theme variables (Light & Dark harmonized).
+ * Code-first Software Engineering Hero backdrop (~70% authentic Java 21 / Spring Boot /
+ * ReAct Agent / SQL code layers + ~30% restrained geometric edge arcs & crosshairs).
  */
 export function HeroBlueprintBg() {
-  const rulerTicksTop = Array.from({ length: 29 }, (_, idx) => (idx + 1) * 48);
+  const gutterNumbers = Array.from({ length: 14 }, (_, i) =>
+    String(i + 1).padStart(2, "0")
+  );
   const crosshairs: Array<[number, number]> = [
-    [144, 144],
-    [144, 432],
-    [384, 96],
-    [576, 96],
-    [768, 96],
-    [960, 144],
-    [1152, 96],
-    [1296, 144],
-    [768, 480],
-    [960, 480],
-    [1296, 480],
+    [28, 28],
+    [720, 28],
+    [1412, 28],
+    [28, 552],
+    [720, 552],
+    [1412, 552],
   ];
 
   return (
@@ -62,499 +95,431 @@ export function HeroBlueprintBg() {
       aria-hidden="true"
       className="hero-blueprint-surface pointer-events-none absolute inset-0 select-none overflow-hidden"
     >
+      {/* Layer 1 (~30%): Restrained far-edge geometric quarter-arcs & drafting crosshairs */}
       <svg
         viewBox="0 0 1440 580"
         preserveAspectRatio="xMidYMid slice"
-        className="h-full w-full"
+        className="absolute inset-0 h-full w-full"
         fill="none"
       >
-        {/* Inner architectural drafting frame */}
-        <rect
-          x="24"
-          y="20"
-          width="1392"
-          height="540"
+        {/* Subtle vertical centerline divider */}
+        <line
+          x1="720"
+          y1="28"
+          x2="720"
+          y2="552"
           stroke="var(--geo-line-soft)"
           strokeWidth="1"
+          strokeDasharray="4 6"
         />
 
-        {/* Stepped pixel corner registration marks ┌ ┐ └ ┘ */}
-        <g stroke="var(--geo-line-strong)" strokeWidth="1.5" shapeRendering="crispEdges">
-          <path d="M 16 32 V 14 H 34" />
-          <path d="M 1406 14 H 1424 V 32" />
-          <path d="M 16 548 V 566 H 34" />
-          <path d="M 1406 566 H 1424 V 548" />
-        </g>
-
-        {/* Top & bottom precision ruler tick marks */}
-        <g stroke="var(--geo-line-soft)" strokeWidth="1" shapeRendering="crispEdges">
-          {rulerTicksTop.map((x) => {
-            const major = x % 192 === 0;
-            return (
-              <g key={x}>
-                <line x1={x} y1={20} x2={x} y2={major ? 32 : 26} />
-                <line x1={x} y1={560} x2={x} y2={major ? 548 : 554} />
-              </g>
-            );
-          })}
-        </g>
-
-        {/* 1) Right-edge architectural Semi-Circle & Concentric Arcs (半圆 / 同心圆弧) */}
+        {/* Far top-right restrained concentric quarter-arc */}
         <g>
-          {/* Subtle translucent semi-circle fill wash */}
           <path
-            d="M 1440 18 A 272 272 0 0 0 1440 562 Z"
+            d="M 1440 0 L 1280 0 A 160 160 0 0 0 1440 160 Z"
             fill="var(--geo-fill-primary)"
           />
-          {/* Secondary inner quarter/semi wash */}
-          <path
-            d="M 1440 120 A 170 170 0 0 0 1440 460 Z"
-            fill="var(--geo-fill-warm)"
-          />
-          {/* Outer dashed concentric arc */}
           <circle
             cx="1440"
-            cy="290"
-            r="356"
-            stroke="var(--geo-line-soft)"
-            strokeWidth="1.2"
-            strokeDasharray="6 6"
-          />
-          {/* Primary crisp architectural semi-circle stroke */}
-          <circle
-            cx="1440"
-            cy="290"
-            r="272"
-            stroke="var(--geo-line-strong)"
-            strokeWidth="1.5"
-          />
-          {/* Inner precision arc */}
-          <circle
-            cx="1440"
-            cy="290"
-            r="170"
-            stroke="var(--geo-line-soft)"
-            strokeWidth="1.2"
-          />
-          {/* Radial construction lines & 45-degree tangent ray */}
-          <line
-            x1="1064"
-            y1="290"
-            x2="1440"
-            y2="290"
-            stroke="var(--geo-line-soft)"
-            strokeWidth="1"
-            strokeDasharray="3 4"
-          />
-          <line
-            x1="1440"
-            y1="290"
-            x2="1192"
-            y2="42"
-            stroke="var(--geo-line-soft)"
-            strokeWidth="1"
-          />
-          {/* Pixel intersection node on arc */}
-          <rect
-            x="1245"
-            y="95"
-            width="6"
-            height="6"
-            fill="var(--accent-primary)"
-            opacity="0.72"
-            shapeRendering="crispEdges"
-          />
-          <rect
-            x="1165"
-            y="287"
-            width="6"
-            height="6"
-            fill="var(--accent-warm)"
-            opacity="0.7"
-            shapeRendering="crispEdges"
-          />
-        </g>
-
-        {/* 2) Top-left concentric quarter-arcs & coordinate origin (左上角同心圆弧) */}
-        <g>
-          <path
-            d="M 0 0 L 184 0 A 184 184 0 0 1 0 184 Z"
-            fill="var(--geo-fill-warm)"
-          />
-          <circle
-            cx="0"
             cy="0"
-            r="184"
+            r="160"
             stroke="var(--geo-line-strong)"
             strokeWidth="1.25"
-            opacity="0.7"
           />
           <circle
-            cx="0"
+            cx="1440"
             cy="0"
-            r="248"
+            r="204"
             stroke="var(--geo-line-soft)"
             strokeWidth="1"
             strokeDasharray="5 5"
           />
-          {/* Diagonal radius ray */}
-          <line
-            x1="0"
-            y1="0"
-            x2="176"
-            y2="176"
-            stroke="var(--geo-line-soft)"
-            strokeWidth="1"
-          />
-          <rect
-            x="127"
-            y="127"
-            width="5"
-            height="5"
-            fill="var(--accent-primary)"
-            opacity="0.65"
-            shapeRendering="crispEdges"
-          />
         </g>
 
-        {/* 3) Lower-left Bauhaus Semi-Circle Arch rising from baseline (底部半圆拱) */}
+        {/* Far bottom-left restrained concentric quarter-arc */}
         <g>
           <path
-            d="M 110 580 A 210 210 0 0 1 530 580 Z"
-            fill="var(--geo-fill-primary)"
+            d="M 0 580 L 0 436 A 144 144 0 0 1 144 580 Z"
+            fill="var(--geo-fill-warm)"
           />
-          <path
-            d="M 110 580 A 210 210 0 0 1 530 580"
+          <circle
+            cx="0"
+            cy="580"
+            r="144"
             stroke="var(--geo-line-strong)"
-            strokeWidth="1.25"
-            opacity="0.65"
+            strokeWidth="1.2"
           />
-          <path
-            d="M 64 580 A 256 256 0 0 1 576 580"
+          <circle
+            cx="0"
+            cy="580"
+            r="186"
             stroke="var(--geo-line-soft)"
             strokeWidth="1"
-            strokeDasharray="5 5"
-          />
-          <path
-            d="M 192 580 A 128 128 0 0 1 448 580"
-            stroke="var(--geo-line-soft)"
-            strokeWidth="1"
-          />
-          {/* Center axis + apex vertex square */}
-          <line
-            x1="320"
-            y1="324"
-            x2="320"
-            y2="580"
-            stroke="var(--geo-line-soft)"
-            strokeWidth="1"
-            strokeDasharray="3 4"
-          />
-          <rect
-            x="317"
-            y="367"
-            width="6"
-            height="6"
-            fill="var(--accent-primary)"
-            opacity="0.6"
-            shapeRendering="crispEdges"
+            strokeDasharray="4 5"
           />
         </g>
 
-        {/* 4) Orthogonal Manhattan state-graph / circuit connectors along outer rails */}
-        <g stroke="var(--geo-line-strong)" strokeWidth="1.2" opacity="0.58" shapeRendering="crispEdges">
-          {/* Upper-right stepped circuit trace */}
-          <path d="M 1018 52 H 1124 V 98 H 1248" />
-          {/* Lower-right stepped state-machine trace */}
-          <path d="M 1084 522 H 1218 V 478 H 1344" />
-          {/* Lower-left stepped rail */}
-          <path d="M 48 486 V 530 H 158" />
-        </g>
-        <g shapeRendering="crispEdges">
-          <rect x="1014" y="49" width="6" height="6" fill="var(--geo-line-strong)" opacity="0.65" />
-          <rect x="1121" y="95" width="6" height="6" fill="var(--accent-warm)" opacity="0.72" />
-          <rect x="1081" y="519" width="6" height="6" fill="var(--accent-primary)" opacity="0.72" />
-          <rect x="1341" y="475" width="6" height="6" fill="var(--geo-line-strong)" opacity="0.65" />
-          <rect x="45" y="483" width="6" height="6" fill="var(--accent-primary)" opacity="0.6" />
-          <rect x="155" y="527" width="6" height="6" fill="var(--geo-line-strong)" opacity="0.55" />
-        </g>
+        {/* Subtle lower-right semi-arc accent behind code block */}
+        <path
+          d="M 1160 580 A 140 140 0 0 1 1440 580"
+          stroke="var(--geo-line-soft)"
+          strokeWidth="1"
+          strokeDasharray="4 5"
+        />
 
-        {/* 5) Precision Cartesian crosshairs (+) on major intersections */}
-        <g stroke="var(--geo-line-strong)" strokeWidth="1" opacity="0.45" shapeRendering="crispEdges">
+        {/* Minimal corner & center-rail + crosshairs */}
+        <g stroke="var(--geo-line-strong)" strokeWidth="1" shapeRendering="crispEdges">
           {crosshairs.map(([x, y]) => (
             <g key={`${x}-${y}`}>
-              <line x1={x - 5} y1={y} x2={x + 5} y2={y} />
-              <line x1={x} y1={y - 5} x2={x} y2={y + 5} />
+              <line x1={x - 6} y1={y} x2={x + 6} y2={y} />
+              <line x1={x} y1={y - 6} x2={x} y2={y + 6} />
             </g>
           ))}
         </g>
-
-        {/* 6) Rational math & programming language annotations (low-opacity drafting marks) */}
-        <g
-          fill="var(--geo-ink-muted)"
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: "11px",
-            fontWeight: 500,
-            letterSpacing: "0.04em",
-          }}
-        >
-          {/* Top-left coordinate origin */}
-          <text x="42" y="46">x:00 y:00</text>
-          <text x="152" y="64" fontSize="13">λ</text>
-          <text x="42" y="210">0x08</text>
-
-          {/* Upper drafting rail */}
-          <text x="590" y="50">{"{}"}</text>
-          <text x="780" y="50">::</text>
-          <text x="932" y="50">O(log n)</text>
-          <text x="1136" y="88">π/2</text>
-
-          {/* Right geometric arc intersections */}
-          <text x="1262" y="92">ReAct(s, a)</text>
-          <text x="1296" y="282">Outbox&lt;T&gt;</text>
-          <text x="1256" y="468">@Transactional</text>
-
-          {/* Lower semi-circle & rail marks */}
-          <text x="64" y="474">Σ</text>
-          <text x="172" y="534">=&gt;</text>
-          <text x="608" y="536">R = 210 · θ ∈ [0, π]</text>
-        </g>
       </svg>
 
-      {/* Soft edge fade into the paper/dark canvas below */}
+      {/* Layer 2 (~70%): Authentic Java 21 / Spring Boot / ReAct Agent / SQL Code Layers */}
+      <div
+        translate="no"
+        className="absolute inset-0 font-mono text-[11.5px] text-[var(--code-bg-base)] sm:text-[12.5px]"
+      >
+        {/* Left-edge faint IDE line-number gutter on xl+ screens */}
+        <div className="absolute top-6 bottom-6 left-3 hidden flex-col justify-between border-r border-[var(--geo-line-soft)] pr-2.5 text-[10.5px] tabular-nums text-[var(--code-bg-gutter)] xl:flex">
+          {gutterNumbers.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </div>
+
+        {/* Top-Left / Left Hero Code Block: Spring Boot Outbox State Machine */}
+        <div className="absolute top-3.5 left-4 sm:top-4 sm:left-8 xl:left-12">
+          <CodeLine num="01">
+            <Ann>@Transactional</Ann>(rollbackFor = <Ty>Exception</Ty>.class)
+          </CodeLine>
+          <CodeLine num="02">
+            <Kw>public</Kw> <Ty>DispatchResult</Ty> dispatch(<Ty>OutboxEvent</Ty> evt) {"{"}
+          </CodeLine>
+          <CodeLine num="03">
+            {"  "}
+            <Kw>return</Kw> stateMachine.claim(evt.id(), evt.version())
+          </CodeLine>
+          <CodeLine num="04">
+            {"      "}.map(executor::<Ann>runIdempotent</Ann>)
+          </CodeLine>
+          <CodeLine num="05">
+            {"      "}.orElseGet(<Ty>DispatchResult</Ty>::alreadyHandled);
+          </CodeLine>
+          <CodeLine num="06">{"}"}</CodeLine>
+        </div>
+
+        {/* Right / Lower-Right Hero Code Block: Java 21 ReAct Agent + HITL Loop */}
+        <div className="absolute right-4 bottom-3 hidden text-[11.5px] leading-[1.48] sm:right-6 lg:block xl:right-8">
+          <CodeLine num="07">
+            <Kw>record</Kw> <Ty>AgentStep</Ty>(<Ty>Intent</Ty> route,{" "}
+            <Ty>MemorySnapshot</Ty> ctx, <Ty>ToolCall</Ty> tool) {"{}"}
+          </CodeLine>
+          <CodeLine num="08" />
+          <CodeLine num="09">
+            <Kw>while</Kw> (loop.hasNext() &amp;&amp; !budget.exceeded()) {"{"}
+          </CodeLine>
+          <CodeLine num="10">
+            {"  "}
+            <Kw>var</Kw> obs = toolRegistry.invoke(step.tool());
+          </CodeLine>
+          <CodeLine num="11">
+            {"  "}
+            <Kw>if</Kw> (obs.requiresApproval()) <Kw>return</Kw>{" "}
+            <Ann>suspendForHitl</Ann>(loop.state());
+          </CodeLine>
+          <CodeLine num="12">{"}"}</CodeLine>
+        </div>
+
+        {/* Upper-Right Secondary Code Snippet (visible on xl+ above right dossier) */}
+        <div className="absolute top-5 right-10 hidden xl:block">
+          <CodeLine num="01">
+            <Ann>@Bean</Ann> <Kw>public</Kw> <Ty>PermissionSnapshot</Ty> rbacCache() {"{"}
+          </CodeLine>
+          <CodeLine num="02">
+            {"  "}
+            <Kw>return</Kw> <Ty>RedisSnapshot</Ty>.versioned(org, dept, post);
+          </CodeLine>
+          <CodeLine num="03">{"}"}</CodeLine>
+        </div>
+
+        {/* Bottom-Left SQL Compatibility & Eval Watermark Strip */}
+        <div className="absolute bottom-3 left-4 sm:bottom-3.5 sm:left-8 xl:left-12">
+          <CodeLine num="13">
+            <Cmt>
+              -- sql-verify: mysql &lt;-&gt; yashan | SELECT count(*) FROM outbox_event WHERE status = &apos;PENDING&apos;
+            </Cmt>
+          </CodeLine>
+          <div className="hidden sm:block">
+            <CodeLine num="14">
+              <Cmt>
+                -- eval::regression | passRate &gt;= 0.98 &amp;&amp; p95LatencyMs &lt; 1200
+              </Cmt>
+            </CodeLine>
+          </div>
+        </div>
+
+        {/* Oversized subtle code syntax watermarks ({ } </> ::) */}
+        <span className="absolute top-[22%] left-[49%] hidden text-6xl font-light text-[var(--code-bg-brace)] lg:block">
+          {"{"}
+        </span>
+        <span className="absolute right-[6%] top-[36%] hidden text-6xl font-light text-[var(--code-bg-brace)] xl:block">
+          {"}"}
+        </span>
+        <span className="absolute bottom-[16%] left-[45%] hidden text-4xl font-light tracking-tight text-[var(--code-bg-brace)] lg:block">
+          &lt;/&gt;
+        </span>
+        <span className="absolute top-[10%] left-[44%] hidden text-3xl font-light text-[var(--code-bg-brace)] md:block">
+          ::
+        </span>
+      </div>
+
+      {/* Gentle readability veil behind foreground Hero headline & bio */}
+      <div className="hero-code-readability absolute inset-0" />
       <div className="hero-blueprint-fade absolute inset-0" />
     </div>
   );
 }
 
 /**
- * Compact rational geometric drafting strip for Note Detail pages (/notes/[slug]/).
+ * Code-forward engineering header strip for Note Detail pages (/notes/[slug]/).
  */
 export function NotesBlueprintBg() {
-  const ticks = Array.from({ length: 23 }, (_, idx) => (idx + 1) * 60);
-
   return (
     <div
       aria-hidden="true"
       className="notes-blueprint-surface pointer-events-none absolute inset-0 select-none overflow-hidden"
     >
+      {/* Restrained single edge arc (~30%) */}
       <svg
         viewBox="0 0 1440 160"
         preserveAspectRatio="xMidYMid slice"
-        className="h-full w-full"
+        className="absolute inset-0 h-full w-full"
         fill="none"
       >
-        {/* Top ruler ticks */}
-        <g stroke="var(--geo-line-soft)" strokeWidth="1" shapeRendering="crispEdges">
-          {ticks.map((x) => (
-            <line key={x} x1={x} y1={0} x2={x} y2={x % 180 === 0 ? 12 : 6} />
-          ))}
-        </g>
-
-        {/* Left baseline semi-circle */}
         <path
-          d="M 40 160 A 136 136 0 0 1 312 160 Z"
+          d="M 1440 0 L 1300 0 A 140 140 0 0 0 1440 140 Z"
           fill="var(--geo-fill-primary)"
         />
-        <path
-          d="M 40 160 A 136 136 0 0 1 312 160"
+        <circle
+          cx="1440"
+          cy="0"
+          r="140"
           stroke="var(--geo-line-strong)"
-          strokeWidth="1.25"
-          opacity="0.7"
+          strokeWidth="1.2"
         />
-        <path
-          d="M 8 160 A 168 168 0 0 1 344 160"
-          stroke="var(--geo-line-soft)"
-          strokeWidth="1"
-          strokeDasharray="5 5"
-        />
-
-        {/* Right top-edge concentric semi-circle */}
-        <path
-          d="M 1144 0 A 148 148 0 0 0 1440 0 Z"
-          fill="var(--geo-fill-warm)"
-        />
-        <path
-          d="M 1144 0 A 148 148 0 0 0 1440 0"
-          stroke="var(--geo-line-strong)"
-          strokeWidth="1.25"
-          opacity="0.7"
-        />
-        <path
-          d="M 1196 0 A 96 96 0 0 0 1388 0"
-          stroke="var(--geo-line-soft)"
-          strokeWidth="1"
-        />
-
-        {/* Center horizontal coordinate axis + orthogonal tick nodes */}
-        <line
-          x1="360"
-          y1="72"
-          x2="1080"
-          y2="72"
+        <circle
+          cx="1440"
+          cy="0"
+          r="176"
           stroke="var(--geo-line-soft)"
           strokeWidth="1"
           strokeDasharray="4 5"
         />
-        <rect
-          x="357"
-          y="69"
-          width="6"
-          height="6"
-          fill="var(--accent-primary)"
-          opacity="0.65"
-          shapeRendering="crispEdges"
-        />
-        <rect
-          x="1077"
-          y="69"
-          width="6"
-          height="6"
-          fill="var(--accent-warm)"
-          opacity="0.65"
-          shapeRendering="crispEdges"
-        />
-
-        {/* Drafting symbols */}
-        <g
-          fill="var(--geo-ink-muted)"
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: "10.5px",
-            fontWeight: 500,
-            letterSpacing: "0.04em",
-          }}
-        >
-          <text x="54" y="42">§ ARCH.NOTE</text>
-          <text x="292" y="54">λ</text>
-          <text x="706" y="56">{"{ :: }"}</text>
-          <text x="1096" y="76">π/2</text>
-          <text x="1340" y="132">0x08</text>
+        <g stroke="var(--geo-line-strong)" strokeWidth="1" shapeRendering="crispEdges">
+          <line x1="26" y1="22" x2="38" y2="22" />
+          <line x1="32" y1="16" x2="32" y2="28" />
+          <line x1="714" y1="22" x2="726" y2="22" />
+          <line x1="720" y1="16" x2="720" y2="28" />
         </g>
       </svg>
+
+      {/* Code-forward syntax watermark lines (~70%) */}
+      <div
+        translate="no"
+        className="absolute inset-0 font-mono text-[11.5px] text-[var(--code-bg-base)]"
+      >
+        <div className="absolute top-3 left-5 sm:left-10">
+          <CodeLine num="01">
+            <Ann>@Service</Ann> <Cmt>{"// engineering-field-note"}</Cmt>
+          </CodeLine>
+          <CodeLine num="02">
+            <Kw>record</Kw> <Ty>ActionLease</Ty>(<Kw>long</Kw> id,{" "}
+            <Ty>Instant</Ty> leaseUntil, <Kw>int</Kw> version) {"{}"}
+          </CodeLine>
+          <CodeLine num="03">
+            <Cmt>-- outbox::claim | idempotency_key + exponential backoff</Cmt>
+          </CodeLine>
+        </div>
+
+        <div className="absolute top-3 right-8 hidden md:block">
+          <CodeLine num="04">
+            <Ty>SqlVerify</Ty>.diff(<Ann>MYSQL_8</Ann>, <Ann>YASHAN_DB</Ann>);
+          </CodeLine>
+          <CodeLine num="05">
+            <Ty>EvalSuite</Ty>.assertPass(promptVersion, <Kw>0.98</Kw>);
+          </CodeLine>
+          <CodeLine num="06">
+            <Cmt>{"/* ReAct -> HITL -> Resume */"}</Cmt>
+          </CodeLine>
+        </div>
+
+        <span className="absolute top-4 left-[48%] hidden text-4xl font-light text-[var(--code-bg-brace)] sm:block">
+          {"{ :: }"}
+        </span>
+      </div>
     </div>
   );
 }
 
-/** Small geometric half-circle drafting glyph for outer xl section margins */
-function GeoHalfCircle({
-  className = "h-8 w-14",
-  flip = false,
-}: {
-  className?: string;
-  flip?: boolean;
-}) {
+/** Small restrained half-circle accent used sparingly beside code cues */
+function SubtleHalfCircle({ className = "h-6 w-11" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 56 32"
+      viewBox="0 0 48 26"
       fill="none"
       aria-hidden="true"
       className={className}
-      style={flip ? { transform: "scaleY(-1)" } : undefined}
     >
-      <path d="M 8 28 A 20 20 0 0 1 48 28 Z" fill="var(--geo-fill-primary)" />
-      <path d="M 8 28 A 20 20 0 0 1 48 28" stroke="currentColor" strokeWidth="1.25" />
+      <path d="M 6 23 A 18 18 0 0 1 42 23" stroke="currentColor" strokeWidth="1.2" />
       <path
-        d="M 2 28 A 26 26 0 0 1 54 28"
+        d="M 2 23 A 22 22 0 0 1 46 23"
         stroke="currentColor"
         strokeWidth="1"
         strokeDasharray="3 3"
         opacity="0.55"
       />
-      <line x1="2" y1="28" x2="54" y2="28" stroke="currentColor" strokeWidth="1" opacity="0.5" />
-      <rect x="26.5" y="6.5" width="3" height="3" fill="currentColor" shapeRendering="crispEdges" />
+      <line x1="2" y1="23" x2="46" y2="23" stroke="currentColor" strokeWidth="1" opacity="0.4" />
     </svg>
   );
 }
 
-/** Small quarter-arc & orthogonal coordinate bracket glyph */
-function GeoQuarterArc({ className = "h-10 w-10" }: { className?: string }) {
+/** Subtle stepped corner bracket accent */
+function SubtleCornerBracket({ className = "h-6 w-6" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M 6 34 V 6 H 34" stroke="currentColor" strokeWidth="1" opacity="0.45" />
-      <path d="M 6 30 A 24 24 0 0 0 30 6" stroke="currentColor" strokeWidth="1.25" />
-      <path
-        d="M 6 20 A 14 14 0 0 0 20 6"
-        stroke="currentColor"
-        strokeWidth="1"
-        strokeDasharray="3 3"
-        opacity="0.6"
-      />
-      <rect x="4.5" y="4.5" width="3" height="3" fill="currentColor" shapeRendering="crispEdges" />
-    </svg>
-  );
-}
-
-/** Crisp Cartesian crosshair (+) glyph */
-function GeoCrosshair({ className = "h-4 w-4" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 16 16"
+      viewBox="0 0 24 24"
       fill="none"
       shapeRendering="crispEdges"
       aria-hidden="true"
       className={className}
     >
-      <line x1="8" y1="1" x2="8" y2="15" stroke="currentColor" strokeWidth="1.25" />
-      <line x1="1" y1="8" x2="15" y2="8" stroke="currentColor" strokeWidth="1.25" />
-      <rect x="7" y="7" width="2" height="2" fill="currentColor" />
+      <path d="M 4 18 V 4 H 18" stroke="currentColor" strokeWidth="1.2" />
+      <rect x="3" y="3" width="3" height="3" fill="currentColor" />
     </svg>
   );
 }
 
+export type MarginSectionKey =
+  | "projects"
+  | "case-studies"
+  | "skills"
+  | "experience"
+  | "notes";
+
+const sectionMarginCopy: Record<
+  MarginSectionKey,
+  {
+    comment: string;
+    lines: string[];
+    leftTokens: string[];
+    rightTop: string[];
+    rightBottom: string;
+    withArc?: boolean;
+  }
+> = {
+  projects: {
+    comment: "// open-source",
+    lines: ["01", "02", "03", "04"],
+    leftTokens: ["@Service", "Outbox<T>", "git log --oneline"],
+    rightTop: ["{ }", "::", "@Bean"],
+    rightBottom: "HTTP 200",
+    withArc: true,
+  },
+  "case-studies": {
+    comment: "// architecture",
+    lines: ["05", "06", "07", "08"],
+    leftTokens: ["record", "CompletableFuture<>", "SELECT ..."],
+    rightTop: ["ReAct::step", "Eval::score", "=>"],
+    rightBottom: "0x08",
+  },
+  skills: {
+    comment: "// tech-stack",
+    lines: ["09", "10", "11", "12"],
+    leftTokens: ["@Bean", "Spring AI", "Redis::get"],
+    rightTop: ["{ }", "=>", "HTTP 200"],
+    rightBottom: "JVM 21",
+    withArc: true,
+  },
+  experience: {
+    comment: "// timeline",
+    lines: ["13", "14", "15", "16"],
+    leftTokens: ["@Transactional", "Outbox<T>", "git log --oneline"],
+    rightTop: ["0x08", "::", "ReAct::step"],
+    rightBottom: "2018..2026",
+    withArc: true,
+  },
+  notes: {
+    comment: "// notes",
+    lines: ["17", "18", "19", "20"],
+    leftTokens: ["SELECT ...", "record", "Eval::score"],
+    rightTop: ["{ }", "=>", "::"],
+    rightBottom: "EOF",
+  },
+};
+
 export function MarginPixelAccents({
   variant = "paper",
+  section,
 }: {
   variant?: "paper" | "linen";
+  section?: MarginSectionKey;
 }) {
+  const key: MarginSectionKey =
+    section ?? (variant === "paper" ? "projects" : "case-studies");
+  const copy = sectionMarginCopy[key];
+
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 hidden overflow-hidden xl:block"
+      translate="no"
+      className="pointer-events-none absolute inset-0 hidden overflow-hidden font-mono xl:block"
     >
-      {variant === "paper" ? (
-        <>
-          <GeoQuarterArc className="geo-breathe absolute top-14 left-5 h-10 w-10 text-[var(--accent-primary)] opacity-40" />
-          <span
-            translate="no"
-            className="absolute top-28 left-6 font-mono text-[11px] font-medium text-[var(--geo-ink-muted)]"
-          >
-            {"{ }"}
-          </span>
+      {/* Left IDE Gutter + Section Code Comments & Tokens */}
+      <div className="absolute top-12 left-4 flex flex-col gap-2 text-[11px] leading-relaxed">
+        <span className="text-[var(--code-bg-comment)]">{copy.comment}</span>
+        <div className="flex gap-2.5 border-l border-[var(--geo-line-soft)] pl-2.5">
+          <div className="flex flex-col tabular-nums text-[var(--code-bg-gutter)]">
+            {copy.lines.map((n) => (
+              <span key={n}>{n}</span>
+            ))}
+          </div>
+          <div className="flex flex-col text-[var(--code-bg-base)]">
+            {copy.leftTokens.map((tok) => (
+              <span key={tok} className="truncate max-w-[118px]">
+                {tok}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
 
-          <GeoHalfCircle className="absolute top-24 right-4 h-8 w-14 text-[var(--accent-primary)] opacity-45" />
+      {/* Right Syntax Pairs + Restrained Single Geometric Accent */}
+      <div className="absolute top-14 right-5 flex flex-col items-end gap-1.5 text-[11px]">
+        {copy.rightTop.map((sym, idx) => (
           <span
-            translate="no"
-            className="absolute top-36 right-7 font-mono text-[11px] font-medium text-[var(--geo-ink-muted)]"
+            key={sym}
+            className={
+              idx === 0
+                ? "text-[var(--code-bg-keyword)]"
+                : "text-[var(--code-bg-base)]"
+            }
           >
-            λ · ::
+            {sym}
           </span>
+        ))}
+        {copy.withArc ? (
+          <SubtleHalfCircle className="geo-breathe mt-2 h-6 w-11 text-[var(--geo-line-strong)]" />
+        ) : (
+          <SubtleCornerBracket className="geo-breathe-slow mt-2 h-5 w-5 text-[var(--geo-line-strong)]" />
+        )}
+      </div>
 
-          <GeoCrosshair className="geo-breathe-slow absolute right-8 bottom-16 h-4 w-4 text-[var(--accent-warm)] opacity-45" />
-        </>
-      ) : (
-        <>
-          <GeoHalfCircle
-            flip
-            className="absolute top-16 left-4 h-8 w-14 text-[var(--accent-warm)] opacity-42"
-          />
-          <span
-            translate="no"
-            className="absolute top-28 left-6 font-mono text-[11px] font-medium text-[var(--geo-ink-muted)]"
-          >
-            Σ · =&gt;
-          </span>
-
-          <GeoCrosshair className="geo-breathe absolute top-20 right-7 h-4 w-4 text-[var(--accent-primary)] opacity-48" />
-          <GeoQuarterArc className="geo-breathe-slow absolute right-5 bottom-16 h-10 w-10 rotate-180 text-[var(--accent-primary)] opacity-38" />
-        </>
-      )}
+      <span className="absolute right-5 bottom-12 text-[10.5px] tracking-wider text-[var(--code-bg-gutter)]">
+        {copy.rightBottom}
+      </span>
     </div>
   );
 }
