@@ -6,6 +6,11 @@ export interface SocialLink {
   external: boolean;
 }
 
+export interface SystemSpecRow {
+  key: string;
+  value: string;
+}
+
 export interface Profile {
   nameZh: string;
   nameEn: string;
@@ -25,23 +30,11 @@ export interface Profile {
     width: number;
     height: number;
   };
-  deskVignette: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-    caption: string;
-  };
-  catMascot: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-  };
   focusAreas: Array<{
     label: string;
     detail: string;
   }>;
+  systemSpecs: SystemSpecRow[];
   links: SocialLink[];
 }
 
@@ -52,24 +45,11 @@ export const profile: Profile = {
   location: "杭州",
   tagline: "杭州 · 8 年 Java 后端 & AI Agent 应用开发工程师",
   yearsOfExperience: 8,
-  bio: "专注 Java 后端架构、Spring AI / ReAct Agent 编排与高可靠异步系统；业余也会打磨效率工具与像「隔壁有只猫」这样的 macOS 原生小作品。",
+  bio: "深耕 Java 后端架构、高可靠异步系统与 Spring AI / ReAct Agent 工程落地；长期聚焦医疗与企业级核心链路，关注事务一致性、权限治理、数据库迁移核查与可观测回归评测。",
   // email: "",
   avatar: {
     src: "/images/avatar-pixel.jpg",
     alt: "乐锦波（LeJinBo）的像素风头像，佩戴眼镜、身穿深绿色毛衣",
-    width: 1024,
-    height: 1024,
-  },
-  deskVignette: {
-    src: "/images/pixel-cat-desk.jpg",
-    alt: "像素风格程序员书桌插画：笔记本电脑、咖啡、绿植与趴在键盘旁熟睡的橘猫",
-    width: 1344,
-    height: 756,
-    caption: "书桌一角与《隔壁有只猫》的灵感日常",
-  },
-  catMascot: {
-    src: "/images/cat-mascot.png",
-    alt: "《隔壁有只猫》像素橘猫吉祥物",
     width: 1024,
     height: 1024,
   },
@@ -83,9 +63,16 @@ export const profile: Profile = {
       detail: "Spring AI / ReAct 编排 / HITL 恢复 / Eval",
     },
     {
-      label: "独立作品",
-      detail: "macOS 原生小应用与工程效率工具",
+      label: "数据与迁移",
+      detail: "MySQL ↔ 崖山核查 / 慢 SQL 治理 / Redis 快照",
     },
+  ],
+  systemSpecs: [
+    { key: "CORE", value: "Java · Spring Boot 3 / Cloud" },
+    { key: "ASYNC", value: "Outbox 状态机 · 幂等与补偿" },
+    { key: "AGENT", value: "Spring AI · ReAct · HITL · Eval" },
+    { key: "DATA", value: "MySQL ↔ 崖山 · Redis · RabbitMQ" },
+    { key: "BASE", value: "杭州 · 8 Years Backend Engineering" },
   ],
   links: [
     {
@@ -93,13 +80,6 @@ export const profile: Profile = {
       label: "GitHub",
       handle: "github.com/ljbclannad",
       href: "https://github.com/ljbclannad",
-      external: true,
-    },
-    {
-      id: "catneighbor",
-      label: "隔壁有只猫",
-      handle: "cat.manbangbang.com",
-      href: "https://cat.manbangbang.com",
       external: true,
     },
   ],

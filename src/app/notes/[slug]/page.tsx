@@ -51,11 +51,35 @@ export default async function NoteDetailPage({
     <div className="min-h-dvh flex flex-col">
       <SiteHeader />
 
+      {/* Compact Scenic Pixel Horizon Strip for visual continuity */}
+      <div
+        aria-hidden="true"
+        className="relative h-28 w-full overflow-hidden border-b-2 border-[var(--border-strong)] sm:h-36"
+      >
+        <img
+          src="/images/hero-bg-light.jpg"
+          alt=""
+          width={2720}
+          height={1530}
+          fetchPriority="high"
+          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-[50%_76%] dark:hidden"
+        />
+        <img
+          src="/images/hero-bg-dark.jpg"
+          alt=""
+          width={2720}
+          height={1530}
+          fetchPriority="high"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-[50%_72%] dark:block"
+        />
+        <div className="notes-horizon-fade pointer-events-none absolute inset-0" />
+      </div>
+
       <main
         id="main-content"
-        className="mx-auto w-full max-w-[820px] flex-1 px-4 py-10 sm:px-8 sm:py-14"
+        className="mx-auto -mt-12 w-full max-w-[820px] flex-1 px-4 pb-12 sm:-mt-16 sm:px-8 sm:pb-16"
       >
-        <div className="mb-8">
+        <div className="relative z-10 mb-6">
           <Link
             href="/#notes"
             className="pixel-btn pixel-btn-secondary px-3 py-1.5 text-xs font-medium"
@@ -65,7 +89,7 @@ export default async function NoteDetailPage({
           </Link>
         </div>
 
-        <article className="pixel-card p-6 sm:p-10">
+        <article className="pixel-card relative z-10 p-6 sm:p-10">
           <header className="border-b-2 border-[var(--border-strong)] pb-6">
             <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs tabular-nums text-[var(--ink-secondary)]">
               <span className="font-[family-name:var(--font-pixel)] text-[11px] text-[var(--accent-primary)]">

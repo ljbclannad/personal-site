@@ -41,9 +41,9 @@ npx serve out
 
 | 文件路径 | 用途 | 建议比例 / 格式 |
 | --- | --- | --- |
+| `public/images/hero-bg-light.jpg` | 浅色模式 Hero 与笔记页顶部的像素山岚背景 | 16:9 横幅（底部平滑过渡至 `#F6F3EB`） |
+| `public/images/hero-bg-dark.jpg` | 深色模式 Hero 与笔记页顶部的星空像素夜色背景 | 16:9 横幅（底部平滑过渡至 `#10141C`） |
 | `public/images/avatar-pixel.jpg` | Hero 个人像素头像框 | 1:1（如 1024×1024 JPG/PNG） |
-| `public/images/pixel-cat-desk.jpg` | Hero 书桌与熟睡橘猫插画 | 16:9（居中构图，卡片会自动适度裁切放大） |
-| `public/images/cat-mascot.png` | 《隔壁有只猫》透明底像素橘猫吉祥物 | 1:1 透明通道 RGBA PNG（原生适配浅/深色背景） |
 
 > 隐私提示：`src/data/profile.ts` 默认不公开手机号与原始邮箱；如需公开联系邮箱，在 `profile.email` 中取消注释并填入地址即可自动展示。
 

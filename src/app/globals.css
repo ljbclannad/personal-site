@@ -5,9 +5,10 @@
 :root {
   color-scheme: light;
   --bg-canvas: #f6f3eb;
+  --bg-band-alt: #efe8d8;
   --bg-surface: #fffdf8;
   --bg-surface-muted: #efeae0;
-  --bg-header: rgba(246, 243, 235, 0.9);
+  --bg-header: rgba(246, 243, 235, 0.88);
   --bg-polaroid: #faf7f0;
   --ink-primary: #1c1b18;
   --ink-secondary: #545047;
@@ -20,15 +21,20 @@
   --border-strong: #23211c;
   --border-subtle: rgba(35, 33, 28, 0.18);
   --shadow-hard: #23211c;
-  --dot-grid: rgba(35, 33, 28, 0.14);
+  --dot-grid: rgba(35, 33, 28, 0.13);
+  --band-grid-line: rgba(35, 33, 28, 0.05);
+  --ambient-glow-a: rgba(235, 174, 108, 0.18);
+  --ambient-glow-b: rgba(71, 134, 98, 0.13);
+  --hero-scrim-left: rgba(246, 243, 235, 0.72);
 }
 
 .dark {
   color-scheme: dark;
   --bg-canvas: #10141c;
+  --bg-band-alt: #141c2b;
   --bg-surface: #161c27;
   --bg-surface-muted: #1d2534;
-  --bg-header: rgba(16, 20, 28, 0.9);
+  --bg-header: rgba(16, 20, 28, 0.86);
   --bg-polaroid: #f6f3eb;
   --ink-primary: #f1f5f9;
   --ink-secondary: #94a6be;
@@ -41,7 +47,11 @@
   --border-strong: #2b374c;
   --border-subtle: rgba(148, 166, 190, 0.2);
   --shadow-hard: #080b10;
-  --dot-grid: rgba(74, 222, 128, 0.11);
+  --dot-grid: rgba(74, 222, 128, 0.1);
+  --band-grid-line: rgba(74, 222, 128, 0.06);
+  --ambient-glow-a: rgba(74, 222, 128, 0.09);
+  --ambient-glow-b: rgba(96, 145, 255, 0.12);
+  --hero-scrim-left: rgba(16, 20, 28, 0.62);
 }
 
 @theme inline {
@@ -69,8 +79,11 @@
   body {
     min-height: 100dvh;
     background-color: var(--bg-canvas);
-    background-image: radial-gradient(var(--dot-grid) 1.25px, transparent 1.25px);
-    background-size: 22px 22px;
+    background-image:
+      radial-gradient(ellipse 46% 32% at 6% 18%, var(--ambient-glow-a), transparent 72%),
+      radial-gradient(ellipse 44% 34% at 94% 48%, var(--ambient-glow-b), transparent 72%),
+      radial-gradient(var(--dot-grid) 1.25px, transparent 1.25px);
+    background-size: 100% 100%, 100% 100%, 22px 22px;
     color: var(--ink-primary);
     font-family: var(--font-sans);
     line-height: 1.7;
@@ -106,6 +119,56 @@
     font-variant-ligatures: none;
     font-feature-settings: "liga" 0, "calt" 0;
   }
+}
+
+/* Layered Full-Bleed Chapter Bands */
+.band-paper {
+  position: relative;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 36% 60% at 2% 24%, var(--ambient-glow-a), transparent 72%),
+    radial-gradient(ellipse 34% 58% at 98% 78%, var(--ambient-glow-b), transparent 72%),
+    radial-gradient(var(--dot-grid) 1.25px, transparent 1.25px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
+}
+
+.band-linen {
+  position: relative;
+  background-color: var(--bg-band-alt);
+  background-image:
+    radial-gradient(ellipse 38% 58% at 96% 20%, var(--ambient-glow-a), transparent 74%),
+    radial-gradient(ellipse 38% 58% at 4% 82%, var(--ambient-glow-b), transparent 74%),
+    linear-gradient(to right, var(--band-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--band-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+}
+
+.hero-backdrop-fade {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 62%,
+    color-mix(in srgb, var(--bg-canvas) 62%, transparent) 84%,
+    var(--bg-canvas) 100%
+  );
+}
+
+.hero-readability-aura {
+  background: radial-gradient(
+    ellipse 64% 78% at 28% 42%,
+    var(--hero-scrim-left) 0%,
+    color-mix(in srgb, var(--hero-scrim-left) 55%, transparent) 55%,
+    transparent 86%
+  );
+}
+
+.notes-horizon-fade {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg-canvas) 12%, transparent) 0%,
+    color-mix(in srgb, var(--bg-canvas) 55%, transparent) 66%,
+    var(--bg-canvas) 100%
+  );
 }
 
 /* Tactile Paper × Pixel surfaces */

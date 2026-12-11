@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PixelCatMark } from "@/components/PixelIcons";
+import { PixelTerminalMark } from "@/components/PixelIcons";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navLinks = [
@@ -22,7 +22,7 @@ export function SiteHeader() {
           aria-label="返回乐锦波个人主页"
         >
           <span className="flex h-8 w-8 items-center justify-center border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-[2px_2px_0_var(--shadow-hard)] transition-transform duration-150 group-hover:-translate-y-0.5">
-            <PixelCatMark className="h-5 w-5" />
+            <PixelTerminalMark className="h-4 w-4" />
           </span>
           <span className="flex items-baseline gap-2">
             <span

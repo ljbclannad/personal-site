@@ -30,12 +30,12 @@ export const metadata: Metadata = {
     template: "%s · 乐锦波 LeJinBo",
   },
   description:
-    "杭州 8 年 Java 后端与 AI Agent 应用开发工程师，专注 Spring AI / ReAct Agent 编排、Outbox 高可靠异步系统，以及《隔壁有只猫》等 macOS 原生独立小作品。",
+    "杭州 8 年 Java 后端与 AI Agent 应用开发工程师，专注 Java 后端架构、Outbox 高可靠异步系统、Spring AI / ReAct Agent 编排与数据库迁移核查。",
   authors: [{ name: "乐锦波 (LeJinBo)", url: "https://github.com/ljbclannad" }],
   openGraph: {
     title: "乐锦波 LeJinBo — Java 后端 & AI Agent 工程笔记与作品",
     description:
-      "专注 Java 后端架构、Spring AI / ReAct Agent 编排与高可靠异步系统，业余打磨效率工具与《隔壁有只猫》macOS 原生应用。",
+      "深耕 Java 后端架构、高可靠异步系统与 Spring AI / ReAct Agent 工程落地。",
     type: "website",
     locale: "zh_CN",
   },

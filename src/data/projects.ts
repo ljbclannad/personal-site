@@ -12,14 +12,14 @@ export interface ProjectItem {
   subtitle?: string;
   category: Exclude<ProjectCategory, "all">;
   language: string;
-  accentColor: "green" | "amber";
+  accentColor: "green" | "amber" | "muted";
   badge: string;
   stars?: number;
   summary: string;
   highlights: string[];
   tags: string[];
   links: ProjectLink[];
-  featured?: boolean;
+  sideProject?: boolean;
 }
 
 export const projectCategories: Array<{
@@ -28,7 +28,7 @@ export const projectCategories: Array<{
 }> = [
   { id: "all", label: "全部" },
   { id: "backend-ai", label: "后端 & AI" },
-  { id: "indie-tools", label: "独立作品 & 工具" },
+  { id: "indie-tools", label: "效率工具 & 业余" },
 ];
 
 export const projects: ProjectItem[] = [
@@ -54,7 +54,6 @@ export const projects: ProjectItem[] = [
         primary: true,
       },
     ],
-    featured: true,
   },
   {
     id: "sql-verify",
@@ -77,34 +76,6 @@ export const projects: ProjectItem[] = [
         primary: true,
       },
     ],
-  },
-  {
-    id: "catneighbor",
-    name: "CatNeighbor",
-    subtitle: "隔壁有只猫",
-    category: "indie-tools",
-    language: "Swift",
-    accentColor: "amber",
-    badge: "macOS 原生",
-    summary:
-      "住在 macOS 菜单栏里的手绘小猫原生应用，支持 Apple Silicon，提供独立官网与测试版分发。",
-    highlights: [
-      "轻量常驻菜单栏，以克制的陪伴动效点缀写代码间隙",
-      "独立完成应用开发、官网上线与发布包分发链路",
-    ],
-    tags: ["Swift", "macOS", "Apple Silicon", "独立开发"],
-    links: [
-      {
-        label: "访问官网",
-        href: "https://cat.manbangbang.com",
-        primary: true,
-      },
-      {
-        label: "发布仓库",
-        href: "https://github.com/ljbclannad/CatNeighbor-Releases",
-      },
-    ],
-    featured: true,
   },
   {
     id: "governance-suite",
@@ -134,7 +105,7 @@ export const projects: ProjectItem[] = [
     category: "indie-tools",
     language: "Node.js",
     accentColor: "amber",
-    badge: "Zero-Dep",
+    badge: "Zero-Dep CLI",
     summary:
       "零第三方运行依赖的本机项目地图，自动扫描目录 README、Git 分支与近期提交并生成下一步建议。",
     highlights: [
@@ -149,5 +120,29 @@ export const projects: ProjectItem[] = [
         primary: true,
       },
     ],
+  },
+  {
+    id: "catneighbor",
+    name: "CatNeighbor",
+    subtitle: "隔壁有只猫",
+    category: "indie-tools",
+    language: "Swift",
+    accentColor: "muted",
+    badge: "业余小项目 · Side Project",
+    summary:
+      "业余尝试的 macOS 菜单栏轻量原生小应用，支持 Apple Silicon，提供独立小站与测试版分发。",
+    highlights: [],
+    tags: ["Swift", "macOS", "Side Project"],
+    links: [
+      {
+        label: "官网",
+        href: "https://cat.manbangbang.com",
+      },
+      {
+        label: "发布仓库",
+        href: "https://github.com/ljbclannad/CatNeighbor-Releases",
+      },
+    ],
+    sideProject: true,
   },
 ];

@@ -1,16 +1,38 @@
 import Link from "next/link";
 import { profile } from "@/data/profile";
-import { PixelCatCompanion } from "@/components/PixelCatCompanion";
-import { PixelExternalIcon } from "@/components/PixelIcons";
+import {
+  PixelExternalIcon,
+  PixelTerminalMark,
+} from "@/components/PixelIcons";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-12 border-t-2 border-[var(--border-strong)] bg-[var(--bg-surface)]">
-      <div className="mx-auto max-w-[1060px] px-4 py-10 sm:px-8">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
-          <PixelCatCompanion variant="footer" />
+    <footer className="border-t-2 border-[var(--border-strong)] bg-[var(--bg-surface)]">
+      <div className="mx-auto max-w-[1060px] px-4 py-9 sm:px-8">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-[var(--border-strong)] bg-[var(--bg-surface-muted)] text-[var(--ink-primary)] shadow-[2px_2px_0_var(--shadow-hard)]">
+              <PixelTerminalMark className="h-4 w-4" />
+            </span>
+            <div>
+              <p className="flex items-baseline gap-2">
+                <span
+                  translate="no"
+                  className="font-[family-name:var(--font-pixel)] text-sm font-bold text-[var(--ink-primary)]"
+                >
+                  LJB.DEV
+                </span>
+                <span className="text-sm font-semibold text-[var(--ink-primary)]">
+                  · {profile.nameZh}
+                </span>
+              </p>
+              <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                {profile.location} · Java 后端架构与 AI Agent 工程实践
+              </p>
+            </div>
+          </div>
 
-          <div className="flex flex-col items-start gap-3 md:items-end">
+          <div className="flex flex-col items-start gap-2.5 md:items-end">
             <div className="flex flex-wrap items-center gap-4 text-sm">
               {profile.links.map((link) => (
                 <a
@@ -20,7 +42,7 @@ export function SiteFooter() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-medium text-[var(--ink-primary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent-primary)] hover:decoration-[var(--accent-primary)]"
                 >
-                  <span>{link.label}</span>
+                  <span translate="no">{link.label}</span>
                   <PixelExternalIcon className="h-3 w-3" />
                 </a>
               ))}
@@ -32,6 +54,12 @@ export function SiteFooter() {
                   {profile.email}
                 </a>
               ) : null}
+              <Link
+                href="/#case-studies"
+                className="font-medium text-[var(--ink-secondary)] transition-colors duration-150 hover:text-[var(--ink-primary)]"
+              >
+                工程实践
+              </Link>
               <Link
                 href="/#notes"
                 className="font-medium text-[var(--ink-secondary)] transition-colors duration-150 hover:text-[var(--ink-primary)]"
@@ -45,7 +73,7 @@ export function SiteFooter() {
               <span translate="no">
                 {profile.nameEn} ({profile.handle})
               </span>{" "}
-              · Hangzhou
+              · Built with Next.js · Cloudflare Pages
             </p>
           </div>
         </div>
