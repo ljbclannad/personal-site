@@ -1,13 +1,13 @@
 # personal-site
 
-乐锦波（LeJinBo / `@ljbclannad`）的个人网站 — 极简白底工程蓝图 × 克制轻像素视觉，支持浅色极简 / 深色工作台无缝切换，基于 Next.js App Router + Tailwind CSS 构建，支持静态导出并直接部署到 Cloudflare Workers（Static Assets）或 Cloudflare Pages。
+LJB.DEV（`@ljbclannad`）的个人网站 — 极简白底工程蓝图 × 克制轻像素视觉，支持浅色极简 / 深色工作台无缝切换，基于 Next.js App Router + Tailwind CSS 构建，支持静态导出并直接部署到 Cloudflare Workers（Static Assets）或 Cloudflare Pages。
 
 ## 技术栈与结构
 
 - **框架**：Next.js（App Router, TypeScript, `output: "export"`）
 - **样式与字体**：Tailwind CSS v4 + CSS 变量主题系统（内置 `<head>` 防闪烁脚本），中文正文与标题采用霞鹜文楷屏幕版（`LXGW WenKai Screen`），代码与元数据采用 `JetBrains Mono`，微标点缀采用 `Silkscreen`
 - **内容与数据分层**：
-  - `src/data/profile.ts`：个人简介、社交链接、可选邮箱槽位（默认留空保护隐私）与像素资源路径
+  - `src/data/profile.ts`：开发者标识、工程简介、公开联系邮箱（不公开真实姓名与手机号）与像素资源路径
   - `src/data/projects.ts`：开源项目与独立作品列表（支持类别筛选与 URL 参数同步）
   - `src/data/experience.ts`：代表性工程实践、技术栈矩阵、工作经历与教育背景
   - `src/data/notes.ts`：工程架构笔记（通过 `generateStaticParams` 静态导出为 `/notes/[slug]/`）
@@ -44,7 +44,7 @@ Hero 与笔记页顶部的几何工程蓝图背景由纯矢量 SVG + CSS 变量�
 | `public/images/avatar-pixel.png` | Hero 个人像素头像框（透明背景 PNG） | 1:1（如 1024×1024 PNG） |
 | `public/images/og-cover.jpg` | Open Graph / Twitter 社交分享封面图 | 1200×630（1.91:1 JPG/PNG） |
 
-> 隐私提示：`src/data/profile.ts` 默认不公开手机号与原始邮箱；如需公开联系邮箱，在 `profile.email` 中取消注释并填入地址即可自动展示。
+> 隐私提示：`src/data/profile.ts` 仅保留 `@ljbclannad` 开发者标识与联系邮箱（`ljbclannad@gmail.com`），不公开真实姓名与手机号。
 
 ## Cloudflare 部署配置
 

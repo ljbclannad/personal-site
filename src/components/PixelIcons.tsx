@@ -187,3 +187,29 @@ export function PixelGithubIcon({
     </svg>
   );
 }
+
+export function PixelMailIcon({
+  className = "w-4 h-4",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect x="1" y="2" width="14" height="2" />
+      <rect x="1" y="12" width="14" height="2" />
+      <rect x="1" y="4" width="2" height="8" />
+      <rect x="13" y="4" width="2" height="8" />
+      <rect x="3" y="5" width="2" height="2" />
+      <rect x="5" y="7" width="2" height="2" />
+      <rect x="7" y="8" width="2" height="2" />
+      <rect x="9" y="7" width="2" height="2" />
+      <rect x="11" y="5" width="2" height="2" />
+    </svg>
+  );
+}

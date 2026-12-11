@@ -15,6 +15,7 @@ import { CaseStudyDiagram } from "@/components/ArchitectureDiagrams";
 import {
   PixelArrowRightIcon,
   PixelGithubIcon,
+  PixelMailIcon,
 } from "@/components/PixelIcons";
 import {
   HeroBlueprintBg,
@@ -83,15 +84,9 @@ export default function HomePage() {
 
                 <h1
                   id="hero-heading"
-                  className="mt-5 flex flex-wrap items-baseline gap-x-3.5 gap-y-1 text-4xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-5xl"
+                  className="mt-5 text-[32px] leading-[1.22] font-bold tracking-tight text-[var(--ink-primary)] sm:text-[42px]"
                 >
-                  <span>{profile.nameZh}</span>
-                  <span
-                    translate="no"
-                    className="font-mono text-xl font-medium text-[var(--ink-secondary)] sm:text-2xl"
-                  >
-                    {profile.nameEn}
-                  </span>
+                  {profile.headline}
                 </h1>
 
                 <p className="mt-5 max-w-[54ch] text-[17px] leading-[1.9] text-[var(--ink-primary)]/92 sm:text-[18px]">
@@ -119,6 +114,15 @@ export default function HomePage() {
                   >
                     <PixelGithubIcon className="h-4 w-4" />
                     <span translate="no">GitHub</span>
+                  </a>
+                  <a
+                    href={`mailto:${profile.email}`}
+                    title={profile.email}
+                    aria-label={`发送邮件至 ${profile.email}`}
+                    className="pixel-btn pixel-btn-secondary px-4 py-2.5 text-sm font-medium"
+                  >
+                    <PixelMailIcon className="h-4 w-4" />
+                    <span translate="no">Email</span>
                   </a>
                 </div>
 
@@ -200,6 +204,23 @@ export default function HomePage() {
                         </span>
                       </div>
                     </div>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-2.5">
+                    <span
+                      translate="no"
+                      className="shrink-0 font-mono text-[11px] font-semibold text-[var(--accent-primary)]"
+                    >
+                      CONTACT
+                    </span>
+                    <a
+                      href={`mailto:${profile.email}`}
+                      className="inline-flex min-w-0 items-center gap-1.5 font-mono text-xs text-[var(--ink-primary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent-primary)] hover:decoration-[var(--accent-primary)]"
+                    >
+                      <PixelMailIcon className="h-3.5 w-3.5 shrink-0 text-[var(--accent-primary)]" />
+                      <span translate="no" className="truncate">
+                        {profile.email}
+                      </span>
+                    </a>
                   </div>
                 </div>
 

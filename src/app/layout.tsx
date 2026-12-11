@@ -17,7 +17,7 @@ const silkscreen = Silkscreen({
   variable: "--font-silkscreen",
 });
 
-const siteTitle = "乐锦波 LeJinBo — Java 后端 & AI Agent 工程笔记与作品";
+const siteTitle = "LJB.DEV (@ljbclannad) — Java 后端 & AI Agent 工程笔记与作品";
 const siteDescription =
   "杭州 8 年 Java 后端与 AI Agent 应用开发工程师，专注 Java 后端架构、Outbox 高可靠异步系统、Spring AI / ReAct Agent 编排与数据库迁移核查。";
 
@@ -25,16 +25,17 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: siteTitle,
-    template: "%s · 乐锦波 LeJinBo",
+    template: "%s · LJB.DEV",
   },
   description: siteDescription,
-  authors: [{ name: "乐锦波 (LeJinBo)", url: "https://github.com/ljbclannad" }],
+  authors: [{ name: "@ljbclannad", url: "https://github.com/ljbclannad" }],
+  creator: "@ljbclannad",
   openGraph: {
     title: siteTitle,
     description:
       "深耕 Java 后端架构、高可靠异步系统与 Spring AI / ReAct Agent 工程落地。",
     url: "/",
-    siteName: "LJB.DEV · 乐锦波",
+    siteName: "LJB.DEV",
     type: "website",
     locale: "zh_CN",
     images: [
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
         url: "/images/og-cover.jpg",
         width: 1200,
         height: 630,
-        alt: "LJB.DEV — 乐锦波 Java 后端 & AI Agent 系统工程主页",
+        alt: "LJB.DEV — Java 后端 & AI Agent 系统工程主页",
       },
     ],
   },

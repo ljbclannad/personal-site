@@ -30,7 +30,7 @@ export async function generateMetadata({
     title: note.title,
     description: note.summary,
     openGraph: {
-      title: `${note.title} · 乐锦波 LeJinBo`,
+      title: `${note.title} · LJB.DEV`,
       description: note.summary,
       type: "article",
       locale: "zh_CN",
@@ -46,7 +46,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${note.title} · 乐锦波 LeJinBo`,
+      title: `${note.title} · LJB.DEV`,
       description: note.summary,
       images: ["/images/og-cover.jpg"],
     },
