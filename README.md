@@ -1,3 +1,57 @@
 # personal-site
 
-乐锦波（LeJinBo）的个人网站 — 纸感轻像素风，Next.js + Tailwind CSS，面向 Cloudflare Pages 静态部署。
+乐锦波（LeJinBo / `@ljbclannad`）的个人网站 — 纸感编辑风 × 克制轻像素视觉，支持浅色纸感 / 深色工作台无缝切换，基于 Next.js App Router + Tailwind CSS 构建，支持静态导出并直接部署到 Cloudflare Pages。
+
+## 技术栈与结构
+
+- **框架**：Next.js（App Router, TypeScript, `output: "export"`）
+- **样式与字体**：Tailwind CSS v4 + CSS 变量主题系统（内置 `<head>` 防闪烁脚本），中文正文与标题采用霞鹜文楷屏幕版（`LXGW WenKai Screen`），代码与元数据采用 `JetBrains Mono`，微标点缀采用 `Silkscreen`
+- **内容与数据分层**：
+  - `src/data/profile.ts`：个人简介、社交链接、可选邮箱槽位（默认留空保护隐私）与像素资源路径
+  - `src/data/projects.ts`：开源项目与独立作品列表（支持类别筛选与 URL 参数同步）
+  - `src/data/experience.ts`：代表性工程实践、技术栈矩阵、工作经历与教育背景
+  - `src/data/notes.ts`：工程架构笔记（通过 `generateStaticParams` 静态导出为 `/notes/[slug]/`）
+
+## 本地开发
+
+```bash
+npm install
+npm run dev
+```
+
+打开 [http://localhost:3000](http://localhost:3000) 预览页面。
+
+## 代码校验与静态构建
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
+
+构建完成后会在根目录生成纯静态产物目录 `out/`，可通过任意静态服务器本地预览：
+
+```bash
+npx serve out
+```
+
+## 替换像素素材
+
+所有像素图像统一放在 `public/images/` 目录，直接覆盖同名文件即可生效（无需改动组件代码）：
+
+| 文件路径 | 用途 | 建议比例 / 格式 |
+| --- | --- | --- |
+| `public/images/hero-bg-light.jpg` | 浅色模式 Hero 与笔记页顶部的像素山岚背景 | 16:9 横幅（底部平滑过渡至 `#F6F3EB`） |
+| `public/images/hero-bg-dark.jpg` | 深色模式 Hero 与笔记页顶部的星空像素夜色背景 | 16:9 横幅（底部平滑过渡至 `#10141C`） |
+| `public/images/avatar-pixel.jpg` | Hero 个人像素头像框 | 1:1（如 1024×1024 JPG/PNG） |
+
+> 隐私提示：`src/data/profile.ts` 默认不公开手机号与原始邮箱；如需公开联系邮箱，在 `profile.email` 中取消注释并填入地址即可自动展示。
+
+## Cloudflare Pages 部署配置
+
+在 Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** 中关联本仓库，并按以下参数配置：
+
+- **Framework preset**：`Next.js (Static HTML Export)`（或选择 `None` 手动填写以下两项）
+- **Build command**：`npm run build`
+- **Build output directory**：`out`
+- **Node.js version**：建议环境变量设置 `NODE_VERSION=22`（或 `20`+）
