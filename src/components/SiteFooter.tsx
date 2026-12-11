@@ -2,6 +2,7 @@ import Link from "next/link";
 import { profile } from "@/data/profile";
 import {
   PixelExternalIcon,
+  PixelMailIcon,
   PixelTerminalMark,
 } from "@/components/PixelIcons";
 
@@ -15,15 +16,12 @@ export function SiteFooter() {
               <PixelTerminalMark className="h-4 w-4" />
             </span>
             <div>
-              <p className="flex items-baseline gap-2">
+              <p>
                 <span
                   translate="no"
                   className="font-[family-name:var(--font-pixel)] text-sm font-bold text-[var(--ink-primary)]"
                 >
-                  LJB.DEV
-                </span>
-                <span className="text-sm font-semibold text-[var(--ink-primary)]">
-                  · {profile.nameZh}
+                  {profile.brand}
                 </span>
               </p>
               <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
@@ -49,9 +47,10 @@ export function SiteFooter() {
               {profile.email ? (
                 <a
                   href={`mailto:${profile.email}`}
-                  className="font-mono text-sm text-[var(--ink-primary)] underline decoration-[var(--border-subtle)] underline-offset-4 hover:text-[var(--accent-primary)]"
+                  className="inline-flex items-center gap-1.5 font-mono text-sm text-[var(--ink-primary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent-primary)] hover:decoration-[var(--accent-primary)]"
                 >
-                  {profile.email}
+                  <PixelMailIcon className="h-3.5 w-3.5 shrink-0" />
+                  <span translate="no">{profile.email}</span>
                 </a>
               ) : null}
               <Link
@@ -69,11 +68,8 @@ export function SiteFooter() {
             </div>
 
             <p className="font-mono text-xs text-[var(--ink-secondary)]">
-              © 2026{" "}
-              <span translate="no">
-                {profile.nameEn} ({profile.handle})
-              </span>{" "}
-              · Built with Next.js · Cloudflare Pages
+              © 2026 <span translate="no">{profile.handle}</span> · Built with
+              Next.js · Cloudflare Pages
             </p>
           </div>
         </div>

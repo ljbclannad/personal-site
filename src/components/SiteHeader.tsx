@@ -133,21 +133,16 @@ export function SiteHeader() {
         <Link
           href="/"
           className="group inline-flex items-center gap-2.5 text-[var(--ink-primary)] transition-colors duration-150 hover:text-[var(--accent-primary)]"
-          aria-label="返回乐锦波个人主页"
+          aria-label="返回 LJB.DEV 主页"
         >
           <span className="flex h-8 w-8 items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-[2px_2px_0_var(--shadow-hard)] transition-transform duration-150 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
             <PixelTerminalMark className="h-4 w-4" />
           </span>
-          <span className="flex items-baseline gap-2">
-            <span
-              translate="no"
-              className="font-[family-name:var(--font-pixel)] text-sm font-bold tracking-tight sm:text-base"
-            >
-              LJB.DEV
-            </span>
-            <span className="hidden font-mono text-xs text-[var(--ink-secondary)] sm:inline">
-              乐锦波
-            </span>
+          <span
+            translate="no"
+            className="font-[family-name:var(--font-pixel)] text-sm font-bold tracking-tight sm:text-base"
+          >
+            LJB.DEV
           </span>
         </Link>
 

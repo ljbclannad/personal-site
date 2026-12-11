@@ -21,18 +21,17 @@ export interface SystemSpecRow {
 }
 
 export interface Profile {
-  nameZh: string;
-  nameEn: string;
+  brand: string;
   handle: string;
+  headline: string;
   location: string;
   tagline: string;
   yearsOfExperience: number;
   bio: string;
   /**
-   * 隐私默认留空；如需在页面公开邮箱，取消注释或填写后页面将自动展示联系入口。
-   * 例如：email: "hello@example.com",
+   * 公开联系邮箱（严格不包含手机号等其他个人敏感信息）。
    */
-  email?: string;
+  email: string;
   avatar: {
     src: string;
     alt: string;
@@ -48,17 +47,17 @@ export interface Profile {
 }
 
 export const profile: Profile = {
-  nameZh: "乐锦波",
-  nameEn: "LeJinBo",
+  brand: "LJB.DEV",
   handle: "@ljbclannad",
+  headline: "Java 后端与 AI Agent 工程师",
   location: "杭州",
-  tagline: "杭州 · 8 年 Java 后端 & AI Agent 应用开发工程师",
+  tagline: "@ljbclannad · 杭州 · 8 年后端与 AI 工程实践",
   yearsOfExperience: 8,
   bio: "深耕 Java 后端架构、高可靠异步系统与 Spring AI / ReAct Agent 工程落地；长期聚焦医疗与企业级核心链路，关注事务一致性、权限治理、数据库迁移核查与可观测回归评测。",
-  // email: "",
+  email: "ljbclannad@gmail.com",
   avatar: {
     src: "/images/avatar-pixel.png",
-    alt: "乐锦波（LeJinBo）的像素风头像，佩戴眼镜、身穿深绿色毛衣",
+    alt: "@ljbclannad 的像素风头像，佩戴眼镜、身穿深绿色毛衣",
     width: 1024,
     height: 1024,
   },
