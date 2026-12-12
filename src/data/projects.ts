@@ -14,6 +14,8 @@ export interface ProjectItem {
   language: string;
   accentColor: "green" | "amber" | "muted";
   badge: string;
+  live?: boolean;
+  liveHost?: string;
   stars?: number;
   summary: string;
   highlights: string[];
@@ -32,6 +34,43 @@ export const projectCategories: Array<{
 ];
 
 export const projects: ProjectItem[] = [
+  {
+    id: "fathom",
+    name: "Fathom",
+    subtitle: "AI 开发者信号与 RSS 阅读器",
+    category: "backend-ai",
+    language: "Java 21",
+    accentColor: "green",
+    badge: "Java 21 · Spring Boot 3.4 · AI",
+    live: true,
+    liveHost: "fathom.manbangbang.com",
+    summary:
+      "面向 AI 与软件工程师的自托管 AI RSS 阅读器与技术情报工作台，融合高密度订阅阅读、确定性 SKILL.md 安全审计与结构化 AI 洞察。",
+    highlights: [
+      "支持博客 URL 自动探测 RSS/Atom、OPML 2.0 导入导出、键盘快捷键高效分拣与可安装 PWA",
+      "内置防 Prompt 注入的 SKILL.md 确定性安全扫描、文章 AI 问答与每日简报（支持飞书 / Slack / Discord / Webhook 推送）",
+      "基于 Java 21 虚拟线程 + Spring Boot 3.4 + PostgreSQL 16（pgvector）+ Cloudflare Workers 混合架构，支持公开只读 + GitHub OAuth 个人收藏",
+    ],
+    tags: [
+      "Java 21",
+      "Spring Boot 3.4",
+      "pgvector",
+      "AI RSS",
+      "Cloudflare Workers",
+      "PWA",
+    ],
+    links: [
+      {
+        label: "在线访问",
+        href: "https://fathom.manbangbang.com/",
+        primary: true,
+      },
+      {
+        label: "查看仓库",
+        href: "https://github.com/ljbclannad/fathom",
+      },
+    ],
+  },
   {
     id: "action-guard",
     name: "action-guard",

@@ -44,6 +44,15 @@ export function SiteFooter() {
                   <PixelExternalIcon className="h-3 w-3" />
                 </a>
               ))}
+              <a
+                href="https://fathom.manbangbang.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-[var(--ink-primary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent-primary)] hover:decoration-[var(--accent-primary)]"
+              >
+                <span translate="no">Fathom</span>
+                <PixelExternalIcon className="h-3 w-3" />
+              </a>
               {profile.email ? (
                 <a
                   href={`mailto:${profile.email}`}

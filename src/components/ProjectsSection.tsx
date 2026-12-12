@@ -21,7 +21,13 @@ function countByCategory(category: ProjectCategory): number {
   return projects.filter((p) => p.category === category).length;
 }
 
-function ProjectCard({ project }: { project: ProjectItem }) {
+function ProjectCard({
+  project,
+  featured = false,
+}: {
+  project: ProjectItem;
+  featured?: boolean;
+}) {
   const accentVar =
     project.accentColor === "amber"
       ? "var(--accent-warm)"
@@ -31,10 +37,26 @@ function ProjectCard({ project }: { project: ProjectItem }) {
       ? "var(--accent-warm-soft)"
       : "var(--accent-primary-soft)";
 
-  return (
-    <article className="pixel-card-interactive relative flex flex-col justify-between p-5 sm:p-6">
-      <div>
-        <div className="mb-2.5 flex flex-wrap items-center gap-2">
+  const headerBadges = (
+    <div className="mb-2.5 flex flex-wrap items-center gap-2">
+      {project.live ? (
+        <>
+          <span
+            translate="no"
+            className="inline-flex items-center gap-1.5 border border-[var(--accent-primary)]/35 bg-[var(--accent-primary-soft)] px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-[var(--accent-primary)]"
+          >
+            <span
+              className="pixel-pulse inline-block h-1.5 w-1.5 shrink-0 bg-[var(--accent-primary)]"
+              aria-hidden="true"
+            />
+            <span>LIVE</span>
+          </span>
+          <span translate="no" className="pixel-badge">
+            {project.badge}
+          </span>
+        </>
+      ) : (
+        <>
           <span
             className="inline-flex items-center gap-1.5 border px-2 py-0.5 font-mono text-[11px] font-medium"
             style={{
@@ -51,22 +73,135 @@ function ProjectCard({ project }: { project: ProjectItem }) {
             <span translate="no">{project.language}</span>
           </span>
           <span className="pixel-badge">{project.badge}</span>
-          {typeof project.stars === "number" ? (
-            <span className="inline-flex items-center gap-1 font-mono text-xs tabular-nums text-[var(--accent-warm)]">
-              <PixelStarIcon className="h-3.5 w-3.5" />
-              <span>{project.stars}</span>
-            </span>
-          ) : null}
-        </div>
+        </>
+      )}
+      {typeof project.stars === "number" ? (
+        <span className="inline-flex items-center gap-1 font-mono text-xs tabular-nums text-[var(--accent-warm)]">
+          <PixelStarIcon className="h-3.5 w-3.5" />
+          <span>{project.stars}</span>
+        </span>
+      ) : null}
+    </div>
+  );
 
-        <h3 className="text-xl font-bold tracking-tight text-[var(--ink-primary)]">
-          <span translate="no">{project.name}</span>
-          {project.subtitle ? (
-            <span className="ml-2 text-base font-medium text-[var(--ink-secondary)]">
-              {project.subtitle}
-            </span>
-          ) : null}
-        </h3>
+  const heading = (
+    <h3
+      className={`font-bold tracking-tight text-[var(--ink-primary)] ${
+        featured ? "text-xl sm:text-[22px]" : "text-xl"
+      }`}
+    >
+      <span translate="no">{project.name}</span>
+      {project.subtitle ? (
+        <span className="ml-2 text-base font-medium text-[var(--ink-secondary)]">
+          <span aria-hidden="true" className="mr-1.5 opacity-60">
+            —
+          </span>
+          {project.subtitle}
+        </span>
+      ) : null}
+    </h3>
+  );
+
+  const tagList = (
+    <div className="flex flex-wrap gap-1.5">
+      {project.tags.map((tag) => (
+        <span key={tag} translate="no" className="editorial-tag">
+          {tag}
+        </span>
+      ))}
+    </div>
+  );
+
+  const actionLinks = (
+    <div className="flex flex-wrap items-center gap-2">
+      {project.links.map((link) => (
+        <a
+          key={link.href}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`pixel-btn px-3 py-1.5 text-xs font-medium ${
+            link.primary ? "pixel-btn-primary" : "pixel-btn-secondary"
+          }`}
+        >
+          <span>{link.label}</span>
+          <PixelExternalIcon className="h-3 w-3" />
+        </a>
+      ))}
+    </div>
+  );
+
+  if (featured) {
+    const primaryHref = project.links[0]?.href;
+
+    return (
+      <article className="pixel-card-interactive md:col-span-2 relative p-5 sm:p-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
+          <div className="flex flex-col justify-between md:col-span-6">
+            <div>
+              {headerBadges}
+              {heading}
+              <p className="mt-3 max-w-[60ch] text-[15px] leading-[1.8] text-[var(--ink-secondary)] sm:text-base">
+                {project.summary}
+              </p>
+            </div>
+
+            <div className="mt-5 space-y-3.5 border-t border-[var(--border-subtle)] pt-4">
+              {tagList}
+              {actionLinks}
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-start border-t border-[var(--border-subtle)] pt-5 md:col-span-6 md:border-t-0 md:border-l md:pt-0.5 md:pl-6">
+            <div className="flex items-center justify-between gap-2">
+              <span
+                translate="no"
+                className="font-mono text-[11px] font-semibold tracking-wider"
+                style={{ color: accentVar }}
+              >
+                ENGINEERING HIGHLIGHTS
+              </span>
+              {project.liveHost && primaryHref ? (
+                <a
+                  href={primaryHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  translate="no"
+                  className="font-mono text-[11px] text-[var(--ink-secondary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent-primary)] hover:decoration-[var(--accent-primary)]"
+                >
+                  {project.liveHost}
+                </a>
+              ) : null}
+            </div>
+
+            {project.highlights.length > 0 ? (
+              <ul className="mt-3 space-y-3 text-[15px] text-[var(--ink-primary)]">
+                {project.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 leading-[1.78]"
+                  >
+                    <span
+                      className="mt-2 inline-block h-1.5 w-1.5 shrink-0"
+                      style={{ backgroundColor: accentVar }}
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        </div>
+      </article>
+    );
+  }
+
+  return (
+    <article className="pixel-card-interactive relative flex flex-col justify-between p-5 sm:p-6">
+      <div>
+        {headerBadges}
+        {heading}
 
         <p className="mt-3 max-w-[66ch] text-[15px] leading-[1.8] text-[var(--ink-secondary)] sm:text-base">
           {project.summary}
@@ -89,34 +224,8 @@ function ProjectCard({ project }: { project: ProjectItem }) {
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
-        <div className="flex flex-wrap gap-1.5">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              translate="no"
-              className="editorial-tag"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {project.links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`pixel-btn px-3 py-1.5 text-xs font-medium ${
-                link.primary ? "pixel-btn-primary" : "pixel-btn-secondary"
-              }`}
-            >
-              <span>{link.label}</span>
-              <PixelExternalIcon className="h-3 w-3" />
-            </a>
-          ))}
-        </div>
+        {tagList}
+        {actionLinks}
       </div>
     </article>
   );
@@ -201,6 +310,14 @@ export function ProjectsSection() {
       ? projects
       : projects.filter((project) => project.category === activeCategory);
 
+  const primaryProjects = filteredProjects.filter(
+    (project) => !project.sideProject
+  );
+  const sideProjects = filteredProjects.filter(
+    (project) => project.sideProject
+  );
+  const shouldSpanFirstPrimary = primaryProjects.length % 2 === 1;
+
   return (
     <section
       id="projects"
@@ -251,13 +368,16 @@ export function ProjectsSection() {
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {filteredProjects.map((project) =>
-            project.sideProject ? (
-              <SideProjectFootnote key={project.id} project={project} />
-            ) : (
-              <ProjectCard key={project.id} project={project} />
-            )
-          )}
+          {primaryProjects.map((project, index) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              featured={shouldSpanFirstPrimary && index === 0}
+            />
+          ))}
+          {sideProjects.map((project) => (
+            <SideProjectFootnote key={project.id} project={project} />
+          ))}
         </div>
       </div>
     </section>
