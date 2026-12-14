@@ -43,7 +43,7 @@ export const projects: ProjectItem[] = [
     accentColor: "green",
     badge: "Java 21 · Spring Boot 3.4 · AI",
     live: true,
-    liveHost: "fathom.manbangbang.com",
+    liveHost: "radar.manbangbang.com",
     summary:
       "面向 AI 与软件工程师的自托管 AI RSS 阅读器与技术情报工作台，融合高密度订阅阅读、确定性 SKILL.md 安全审计与结构化 AI 洞察。",
     highlights: [
@@ -62,7 +62,7 @@ export const projects: ProjectItem[] = [
     links: [
       {
         label: "在线访问",
-        href: "https://fathom.manbangbang.com/",
+        href: "https://radar.manbangbang.com/",
         primary: true,
       },
       {
