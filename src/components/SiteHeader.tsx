@@ -10,7 +10,6 @@ const navLinks = [
   { id: "products", href: "/#products", label: "在线产品" },
   { id: "projects", href: "/#projects", label: "开源项目" },
   { id: "case-studies", href: "/#case-studies", label: "工程实践" },
-  { id: "experience", href: "/#experience", label: "履历" },
   { id: "notes", href: "/#notes", label: "笔记" },
 ] as const;
 

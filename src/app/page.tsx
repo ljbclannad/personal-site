@@ -1,11 +1,6 @@
 import Link from "next/link";
 import { profile } from "@/data/profile";
-import {
-  caseStudies,
-  education,
-  experiences,
-  skillGroups,
-} from "@/data/experience";
+import { caseStudies, skillGroups } from "@/data/experience";
 import { getAllNotes } from "@/data/notes";
 import { formatIsoDate } from "@/lib/format";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -318,7 +313,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* SECTION 5A — TECH STACK BENTO MATRIX */}
+        {/* SECTION 5 — TECH STACK BENTO MATRIX */}
         <section
           id="skills"
           aria-labelledby="skills-heading"
@@ -381,121 +376,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* SECTION 5B — EXPERIENCE TIMELINE & EDUCATION */}
-        <section
-          id="experience"
-          aria-labelledby="experience-heading"
-          className="scroll-mt-24 pt-14 sm:pt-18"
-        >
-          <div className="mx-auto max-w-[1120px] px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-              <div>
-                <h2
-                  id="experience-heading"
-                  className="text-2xl font-bold tracking-[-0.03em] text-[var(--ink-primary)] sm:text-[28px]"
-                >
-                  工作经历与教育背景
-                </h2>
-                <p className="mt-1.5 text-[15px] text-[var(--ink-secondary)]">
-                  2018 – 2026 · 深耕杭州医疗健康、金融科技与安全运维核心后端系统。
-                </p>
-              </div>
-              <span className="font-mono text-xs tabular-nums text-[var(--ink-muted)]">
-                2018.08 – 2026
-              </span>
-            </div>
-
-            <div className="bento-card mt-6 p-6 sm:p-8">
-              <ol className="relative before:absolute before:top-3 before:bottom-3 before:left-[7px] before:w-px before:bg-[var(--border-subtle)]">
-                {experiences.map((item, index) => (
-                  <li
-                    key={item.id}
-                    className={`relative pl-8 sm:pl-9 ${
-                      index === 0 ? "pt-0.5 pb-7" : "py-7"
-                    } ${
-                      index < experiences.length - 1
-                        ? "border-b border-[var(--border-divider)]"
-                        : "pb-1"
-                    }`}
-                  >
-                    {item.current ? (
-                      <span
-                        aria-hidden="true"
-                        className="absolute top-1.5 left-0 flex h-4 w-4 items-center justify-center rounded-full border border-[var(--accent-emerald-border)] bg-[var(--accent-emerald-soft)]"
-                      >
-                        <span className="live-pulse h-2 w-2 rounded-full bg-[var(--accent-emerald)]" />
-                      </span>
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="absolute top-8.5 left-[3px] h-2.5 w-2.5 rounded-full border-2 border-[var(--border-hover)] bg-[var(--bg-surface)]"
-                      />
-                    )}
-
-                    <div className="flex flex-col justify-between gap-1.5 sm:flex-row sm:items-baseline">
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                          <h3 className="text-[17px] font-bold tracking-[-0.015em] text-[var(--ink-primary)]">
-                            {item.company}
-                          </h3>
-                          <span className="text-xs text-[var(--ink-muted)]">
-                            {item.location}
-                          </span>
-                          {item.current ? (
-                            <span className="inline-flex items-center rounded-full border border-[var(--accent-emerald-border)] bg-[var(--accent-emerald-soft)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent-emerald)]">
-                              在职
-                            </span>
-                          ) : null}
-                        </div>
-                        <p className="mt-0.5 text-[13.5px] font-medium text-[var(--accent-blue)]">
-                          {item.role}
-                        </p>
-                      </div>
-                      <time className="shrink-0 font-mono text-xs tabular-nums text-[var(--ink-muted)]">
-                        {item.period}
-                      </time>
-                    </div>
-
-                    <ul className="mt-3 max-w-[74ch] space-y-1.5 text-[14.5px] leading-[1.72] text-[var(--ink-secondary)]">
-                      {item.highlights.map((highlight) => (
-                        <li
-                          key={highlight}
-                          className="flex items-start gap-2.5"
-                        >
-                          <span
-                            className="mt-[10px] inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--ink-muted)] opacity-60"
-                            aria-hidden="true"
-                          />
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
-              </ol>
-
-              {/* Education footer strip */}
-              <div className="bento-inset mt-7 flex flex-col justify-between gap-2 px-4 py-3.5 sm:flex-row sm:items-center">
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="rounded-full bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--ink-muted)]">
-                    教育背景
-                  </span>
-                  <span className="font-semibold text-[var(--ink-primary)]">
-                    {education.school}
-                  </span>
-                  <span className="text-sm text-[var(--ink-secondary)]">
-                    {education.degree} · {education.major}
-                  </span>
-                </div>
-                <span className="font-mono text-xs tabular-nums text-[var(--ink-muted)]">
-                  {education.period}
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 5C — FIELD NOTES */}
+        {/* SECTION 6 — FIELD NOTES */}
         <section
           id="notes"
           aria-labelledby="notes-heading"

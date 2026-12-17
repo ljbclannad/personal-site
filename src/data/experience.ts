@@ -15,23 +15,6 @@ export interface SkillGroup {
   items: string[];
 }
 
-export interface ExperienceItem {
-  id: string;
-  period: string;
-  company: string;
-  location: string;
-  role: string;
-  current?: boolean;
-  highlights: string[];
-}
-
-export interface EducationItem {
-  school: string;
-  degree: string;
-  major: string;
-  period: string;
-}
-
 export const caseStudies: CaseStudy[] = [
   {
     id: "doctor-react-agent",
@@ -149,68 +132,3 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
 ];
-
-export const experiences: ExperienceItem[] = [
-  {
-    id: "yizhrui",
-    period: "2026.08 – 至今",
-    company: "医智锐科技",
-    location: "杭州",
-    role: "Java 后端开发",
-    current: true,
-    highlights: [
-      "主导多端动态角色权限体系设计与落地，实现机构 / 科室 / 岗位细粒度授权与版本化快照刷新。",
-      "研发 MySQL / 崖山双库 SQL 兼容性验证工具，系统性降低国产数据库迁移风险。",
-      "建设慢病数据中台 Mock 联调方案，缩短多方并行开发等待周期。",
-    ],
-  },
-  {
-    id: "shulan",
-    period: "2022.01 – 2026.07",
-    company: "杭州树兰集团旗下相关公司",
-    location: "杭州",
-    role: "核心后端 & AI 应用开发",
-    highlights: [
-      "负责体重管理小程序后端与医生助手 ReAct Agent 研发，落地多模型路由、HITL 恢复与回归评测。",
-      "深耕慢病智管平台与医院核心业务，完成慢 SQL 治理、支付幂等补偿与 Outbox 异步任务重构。",
-      "落地慢性肝病检查报告 OCR 解析与 MinIO 对象存储链路，支撑临床数据自动化归档。",
-    ],
-  },
-  {
-    id: "dbapp",
-    period: "2021.04 – 2022.01",
-    company: "杭州安恒信息",
-    location: "杭州",
-    role: "后端开发",
-    highlights: [
-      "参与自动化运维云平台研发，完成多厂商安全设备统一适配接入与核心调度模块重构。",
-    ],
-  },
-  {
-    id: "hundsun",
-    period: "2020.03 – 2021.04",
-    company: "恒生电子",
-    location: "杭州",
-    role: "后端开发",
-    highlights: [
-      "负责金融 CRM 核心业务模块需求研发、版本上线交付与线上稳定性维护。",
-    ],
-  },
-  {
-    id: "insigma",
-    period: "2018.08 – 2020.03",
-    company: "浙大网新",
-    location: "杭州",
-    role: "后端开发",
-    highlights: [
-      "负责多地医保局结算接口对接研发与联调，积累高合规场景下的接口规范与容错实践。",
-    ],
-  },
-];
-
-export const education: EducationItem = {
-  school: "浙江科技学院",
-  degree: "本科",
-  major: "电子信息工程",
-  period: "2014 – 2018",
-};
