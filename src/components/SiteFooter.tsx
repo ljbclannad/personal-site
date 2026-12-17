@@ -1,84 +1,77 @@
-import Link from "next/link";
 import { profile } from "@/data/profile";
 import {
-  PixelExternalIcon,
-  PixelMailIcon,
-  PixelTerminalMark,
-} from "@/components/PixelIcons";
+  ArrowUpRightIcon,
+  BrandMark,
+  MailIcon,
+} from "@/components/StudioIcons";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[var(--border-divider)] bg-[var(--bg-surface)]">
-      <div className="mx-auto max-w-[1060px] px-4 py-9 sm:px-8">
+    <footer className="mt-16 border-t border-[var(--border-divider)] bg-[var(--bg-surface)]/80">
+      <div className="mx-auto max-w-[1120px] px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-surface-muted)] text-[var(--ink-primary)] shadow-[2px_2px_0_var(--shadow-hard)]">
-              <PixelTerminalMark className="h-4 w-4" />
-            </span>
+            <BrandMark className="h-8 w-8 shrink-0" />
             <div>
-              <p>
+              <p className="text-sm font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
+                <span translate="no">
+                  LJB<span className="text-[var(--accent-blue)]">.</span>DEV
+                </span>
                 <span
                   translate="no"
-                  className="font-[family-name:var(--font-pixel)] text-sm font-bold text-[var(--ink-primary)]"
+                  className="ml-2 font-mono text-xs font-normal text-[var(--ink-muted)]"
                 >
-                  {profile.brand}
+                  {profile.handle}
                 </span>
               </p>
               <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                {profile.location} · Java 后端架构与 AI Agent 工程实践
+                {profile.location} · Java 后端系统与可评测 AI Agent 工程实践
               </p>
             </div>
           </div>
 
           <div className="flex flex-col items-start gap-2.5 md:items-end">
-            <div className="flex flex-wrap items-center gap-4 text-sm">
-              {profile.links.map((link) => (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[var(--ink-primary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent-primary)] hover:decoration-[var(--accent-primary)]"
-                >
-                  <span translate="no">{link.label}</span>
-                  <PixelExternalIcon className="h-3 w-3" />
-                </a>
-              ))}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
+              <a
+                href="https://eval.manbangbang.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-[var(--ink-primary)] transition-colors duration-150 hover:text-[var(--accent-blue)]"
+              >
+                <span translate="no">eval-lens</span>
+                <ArrowUpRightIcon className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
+              </a>
               <a
                 href="https://radar.manbangbang.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-[var(--ink-primary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent-primary)] hover:decoration-[var(--accent-primary)]"
+                className="inline-flex items-center gap-1 font-medium text-[var(--ink-primary)] transition-colors duration-150 hover:text-[var(--accent-emerald)]"
               >
                 <span translate="no">Fathom</span>
-                <PixelExternalIcon className="h-3 w-3" />
+                <ArrowUpRightIcon className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
               </a>
-              {profile.email ? (
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-1.5 font-mono text-sm text-[var(--ink-primary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent-primary)] hover:decoration-[var(--accent-primary)]"
-                >
-                  <PixelMailIcon className="h-3.5 w-3.5 shrink-0" />
-                  <span translate="no">{profile.email}</span>
-                </a>
-              ) : null}
-              <Link
-                href="/#case-studies"
-                className="font-medium text-[var(--ink-secondary)] transition-colors duration-150 hover:text-[var(--ink-primary)]"
+              <a
+                href="https://github.com/ljbclannad"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-[var(--ink-primary)] transition-colors duration-150 hover:text-[var(--accent-blue)]"
               >
-                工程实践
-              </Link>
-              <Link
-                href="/#notes"
-                className="font-medium text-[var(--ink-secondary)] transition-colors duration-150 hover:text-[var(--ink-primary)]"
+                <span translate="no">GitHub</span>
+                <ArrowUpRightIcon className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
+              </a>
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--ink-secondary)] transition-colors duration-150 hover:text-[var(--ink-primary)]"
               >
-                工程笔记
-              </Link>
+                <MailIcon className="h-3.5 w-3.5 shrink-0" />
+                <span translate="no">{profile.email}</span>
+              </a>
             </div>
 
-            <p className="font-mono text-xs text-[var(--ink-secondary)]">
-              © 2026 <span translate="no">{profile.handle}</span> · Built with
-              Next.js · Cloudflare Pages
+            <p className="font-mono text-xs text-[var(--ink-muted)]">
+              © 2026 <span translate="no">{profile.handle}</span> · Built with{" "}
+              <span translate="no">Next.js</span> ·{" "}
+              <span translate="no">Cloudflare Workers</span>
             </p>
           </div>
         </div>

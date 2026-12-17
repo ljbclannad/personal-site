@@ -1,13 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
-  <rect width="16" height="16" fill="#FFFFFF" />
-  <rect x="0" y="0" width="16" height="1" fill="#111827" />
-  <rect x="0" y="15" width="16" height="1" fill="#111827" />
-  <rect x="0" y="0" width="1" height="16" fill="#111827" />
-  <rect x="15" y="0" width="1" height="16" fill="#111827" />
-  <rect x="3" y="3" width="2" height="2" fill="#15803D" />
-  <rect x="5" y="5" width="2" height="2" fill="#15803D" />
-  <rect x="7" y="7" width="2" height="2" fill="#15803D" />
-  <rect x="5" y="9" width="2" height="2" fill="#15803D" />
-  <rect x="3" y="11" width="2" height="2" fill="#15803D" />
-  <rect x="9" y="11" width="4" height="2" fill="#111827" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="8" fill="#18181B" />
+  <rect
+    x="0.75"
+    y="0.75"
+    width="30.5"
+    height="30.5"
+    rx="7.25"
+    stroke="#FFFFFF"
+    stroke-opacity="0.12"
+    stroke-width="1.5"
+  />
+  <path
+    d="M9.5 11.5L14.5 16L9.5 20.5"
+    stroke="#FAFAFA"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M16.5 20.5H22.5"
+    stroke="#60A5FA"
+    stroke-width="2.2"
+    stroke-linecap="round"
+  />
+  <circle cx="22" cy="11.5" r="2.25" fill="#34D399" />
 </svg>

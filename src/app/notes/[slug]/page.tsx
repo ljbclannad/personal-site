@@ -5,8 +5,7 @@ import { getAllNotes, getNoteBySlug } from "@/data/notes";
 import { formatIsoDate } from "@/lib/format";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { PixelArrowLeftIcon } from "@/components/PixelIcons";
-import { NotesBlueprintBg } from "@/components/AtmosphereDecor";
+import { ArrowLeftIcon } from "@/components/StudioIcons";
 
 export function generateStaticParams() {
   return getAllNotes().map((note) => ({
@@ -73,53 +72,45 @@ export default async function NoteDetailPage({
     <div className="min-h-dvh flex flex-col">
       <SiteHeader />
 
-      {/* Compact Rational Geometric Engineering Blueprint Strip */}
-      <div
-        aria-hidden="true"
-        className="relative h-28 w-full overflow-hidden border-b border-[var(--border-divider)] sm:h-36"
-      >
-        <NotesBlueprintBg />
-      </div>
-
       <main
         id="main-content"
-        className="mx-auto -mt-12 w-full max-w-[820px] flex-1 px-4 pb-12 sm:-mt-16 sm:px-8 sm:pb-16"
+        className="mx-auto w-full max-w-[840px] flex-1 px-4 pt-8 pb-6 sm:px-6 sm:pt-10"
       >
-        <div className="relative z-10 mb-6">
+        <div className="mb-6">
           <Link
             href="/#notes"
-            className="pixel-btn pixel-btn-secondary px-3 py-1.5 text-xs font-medium"
+            className="studio-btn studio-btn-secondary px-3.5 py-1.5 text-xs font-medium"
           >
-            <PixelArrowLeftIcon className="h-3.5 w-3.5" />
+            <ArrowLeftIcon className="h-3.5 w-3.5" />
             <span>返回工程笔记列表</span>
           </Link>
         </div>
 
-        <article className="pixel-card relative z-10 p-6 sm:p-10">
+        <article className="bento-card p-6 sm:p-10">
           <header className="border-b border-[var(--border-divider)] pb-6">
-            <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs tabular-nums text-[var(--ink-secondary)]">
-              <span className="font-[family-name:var(--font-pixel)] text-[11px] text-[var(--accent-primary)]">
-                FIELD NOTE
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums text-[var(--ink-muted)]">
+              <span className="rounded-full border border-[var(--accent-blue-border)] bg-[var(--accent-blue-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--accent-blue)]">
+                工程笔记
               </span>
-              <span>·</span>
+              <span aria-hidden="true">·</span>
               <time dateTime={note.publishedAt}>
                 {formatIsoDate(note.publishedAt)}
               </time>
-              <span>·</span>
+              <span aria-hidden="true">·</span>
               <span>约 {note.readingMinutes} 分钟阅读</span>
             </div>
 
-            <h1 className="mt-3 text-2xl font-bold leading-snug text-[var(--ink-primary)] sm:text-3xl">
+            <h1 className="mt-4 text-2xl font-bold leading-snug tracking-[-0.03em] text-[var(--ink-primary)] sm:text-[32px]">
               {note.title}
             </h1>
 
-            <p className="mt-3 text-base leading-[1.82] text-[var(--ink-secondary)] sm:text-[17px]">
+            <p className="mt-3 text-[15.5px] leading-[1.75] text-[var(--ink-secondary)] sm:text-base">
               {note.subtitle}
             </p>
 
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-4 flex flex-wrap gap-1.5">
               {note.tags.map((tag) => (
-                <span key={tag} translate="no" className="pixel-badge">
+                <span key={tag} translate="no" className="studio-pill">
                   {tag}
                 </span>
               ))}
@@ -129,22 +120,22 @@ export default async function NoteDetailPage({
           <div className="mt-8 space-y-9">
             {note.sections.map((section) => (
               <section key={section.heading} className="space-y-4">
-                <h2 className="text-xl font-bold text-[var(--ink-primary)]">
+                <h2 className="text-xl font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
                   {section.heading}
                 </h2>
 
                 {section.paragraphs.map((paragraph) => (
                   <p
                     key={paragraph}
-                    className="max-w-[68ch] text-base leading-[1.95] text-[var(--ink-primary)] sm:text-[17px]"
+                    className="max-w-[68ch] text-[15.5px] leading-[1.85] text-[var(--ink-primary)] sm:text-base"
                   >
                     {paragraph}
                   </p>
                 ))}
 
                 {section.codeBlock ? (
-                  <figure className="my-5 overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]">
-                    <figcaption className="border-b border-[var(--border-subtle)] px-4 py-2 font-mono text-xs text-[var(--ink-secondary)]">
+                  <figure className="my-5 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-code)]">
+                    <figcaption className="border-b border-[var(--border-divider)] px-4 py-2.5 font-mono text-xs text-[var(--ink-muted)]">
                       {section.codeBlock.caption}
                     </figcaption>
                     <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[var(--ink-primary)] sm:text-[13px]">
@@ -154,11 +145,11 @@ export default async function NoteDetailPage({
                 ) : null}
 
                 {section.bullets ? (
-                  <ul className="space-y-2.5 pt-1 text-base leading-[1.9] text-[var(--ink-primary)] sm:text-[17px]">
+                  <ul className="space-y-2.5 pt-1 text-[15.5px] leading-[1.82] text-[var(--ink-primary)] sm:text-base">
                     {section.bullets.map((bullet) => (
                       <li key={bullet} className="flex items-start gap-2.5">
                         <span
-                          className="mt-2.5 inline-block h-1.5 w-1.5 shrink-0 bg-[var(--accent-primary)]"
+                          className="mt-[10px] inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-blue)]"
                           aria-hidden="true"
                         />
                         <span>{bullet}</span>
@@ -170,15 +161,15 @@ export default async function NoteDetailPage({
             ))}
 
             {/* Key Takeaways */}
-            <aside className="border border-[var(--accent-primary)]/25 bg-[var(--accent-primary-soft)] p-5">
-              <h2 className="font-[family-name:var(--font-pixel)] text-xs text-[var(--accent-primary)]">
-                KEY TAKEAWAYS
+            <aside className="rounded-xl border border-[var(--accent-emerald-border)] bg-[var(--accent-emerald-soft)] p-5">
+              <h2 className="font-mono text-xs font-semibold text-[var(--accent-emerald)]">
+                核心要点
               </h2>
-              <ul className="mt-3 space-y-2 text-[15px] leading-[1.85] text-[var(--ink-primary)] sm:text-base">
+              <ul className="mt-3 space-y-2 text-[15px] leading-[1.78] text-[var(--ink-primary)]">
                 {note.takeaways.map((takeaway) => (
                   <li key={takeaway} className="flex items-start gap-2.5">
                     <span
-                      className="mt-2 inline-block h-1.5 w-1.5 shrink-0 bg-[var(--accent-primary)]"
+                      className="mt-[10px] inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-emerald)]"
                       aria-hidden="true"
                     />
                     <span>{takeaway}</span>
@@ -190,10 +181,10 @@ export default async function NoteDetailPage({
         </article>
 
         {/* Related Notes */}
-        <section aria-labelledby="more-notes-heading" className="mt-12">
+        <section aria-labelledby="more-notes-heading" className="mt-10">
           <h2
             id="more-notes-heading"
-            className="font-mono text-sm font-semibold text-[var(--ink-secondary)]"
+            className="text-sm font-semibold text-[var(--ink-secondary)]"
           >
             继续阅读其他笔记
           </h2>
@@ -202,15 +193,15 @@ export default async function NoteDetailPage({
               <Link
                 key={related.slug}
                 href={`/notes/${related.slug}/`}
-                className="pixel-card-interactive block p-4"
+                className="bento-card-interactive block p-5"
               >
                 <time
                   dateTime={related.publishedAt}
-                  className="font-mono text-xs tabular-nums text-[var(--ink-secondary)]"
+                  className="font-mono text-xs tabular-nums text-[var(--ink-muted)]"
                 >
                   {formatIsoDate(related.publishedAt)}
                 </time>
-                <p className="mt-1.5 text-sm font-bold leading-snug text-[var(--ink-primary)]">
+                <p className="mt-1.5 text-[15px] font-bold leading-snug text-[var(--ink-primary)]">
                   {related.title}
                 </p>
               </Link>

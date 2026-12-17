@@ -1,14 +1,22 @@
 # personal-site
 
-LJB.DEV（`@ljbclannad`）的个人网站 — 极简白底工程蓝图 × 克制轻像素视觉，支持浅色极简 / 深色工作台无缝切换，基于 Next.js App Router + Tailwind CSS 构建，支持静态导出并直接部署到 Cloudflare Workers（Static Assets）或 Cloudflare Pages。
+LJB.DEV（`@ljbclannad`）的个人工程主页 — 采用现代 **Modern Bento Studio UI** 设计语言，支持浅色 / 深色双主题无缝切换，集中展示在线 AI 工程产品（**eval-lens** 与 **Fathom**）、后端开源工具、代表性系统架构与工程笔记。基于 Next.js App Router + Tailwind CSS 构建，静态导出并直接部署至 Cloudflare Workers（Static Assets）或 Cloudflare Pages。
+
+## 核心展示内容
+
+- **在线 AI 工程产品**：
+  - **eval-lens**（[eval.manbangbang.com](https://eval.manbangbang.com/)）：Local-First Agent & Prompt 评测回归看板，支持多版本对比、四象限回归 Diff 与 `toolCalls` 轨迹对照
+  - **Fathom**（[radar.manbangbang.com](https://radar.manbangbang.com/)）：AI 开发者信号与高密度 RSS 雷达工作台，54/54 顶级技术源全绿运行，内置 `SKILL.md` 确定性安全审计与 AI 简报
+- **开源项目与工程工具**：`action-guard`、`sql-verify`、`governance-suite`、`project-atlas` 及独立小作品 `CatNeighbor`
+- **代表性工程实践与架构笔记**：医生助手 ReAct Agent、多端动态角色权限体系、高可靠 Outbox 异步与医疗数据链路
 
 ## 技术栈与结构
 
 - **框架**：Next.js（App Router, TypeScript, `output: "export"`）
-- **样式与字体**：Tailwind CSS v4 + CSS 变量主题系统（内置 `<head>` 防闪烁脚本），中文正文与标题采用霞鹜文楷屏幕版（`LXGW WenKai Screen`），代码与元数据采用 `JetBrains Mono`，微标点缀采用 `Silkscreen`
+- **样式与字体**：Tailwind CSS v4 + CSS 变量双主题系统（内置 `<head>` 防闪烁脚本），正文与标题采用 `Inter` + `Noto Sans SC`，代码、指标与日期采用 `JetBrains Mono`（`tabular-nums`）
 - **内容与数据分层**：
-  - `src/data/profile.ts`：开发者标识、工程简介、公开联系邮箱（不公开真实姓名与手机号）与像素资源路径
-  - `src/data/projects.ts`：开源项目与独立作品列表（支持类别筛选与 URL 参数同步）
+  - `src/data/profile.ts`：开发者标识、工程快照指标与公开联系邮箱（严格不公开真实姓名与手机号）
+  - `src/data/projects.ts`：在线 AI 产品（`eval-lens`、`Fathom`）与公开开源项目列表（支持类别筛选与 URL 参数同步）
   - `src/data/experience.ts`：代表性工程实践、技术栈矩阵、工作经历与教育背景
   - `src/data/notes.ts`：工程架构笔记（通过 `generateStaticParams` 静态导出为 `/notes/[slug]/`）
 
@@ -35,16 +43,13 @@ npm run build
 npx serve out
 ```
 
-## 替换图像与蓝图视觉素材
+## 静态素材
 
-Hero 与笔记页顶部的几何工程蓝图背景由纯矢量 SVG + CSS 变量驱动（见 `src/components/AtmosphereDecor.tsx`，自动适配浅色/深色主题与 Retina 屏幕）。其余静态图像统一放在 `public/images/` 目录，直接覆盖同名文件即可生效：
-
-| 文件路径 | 用途 | 建议比例 / 格式 |
+| 文件路径 | 用途 | 建议尺寸 / 格式 |
 | --- | --- | --- |
-| `public/images/avatar-pixel.png` | Hero 个人像素头像框（透明背景 PNG） | 1:1（如 1024×1024 PNG） |
 | `public/images/og-cover.jpg` | Open Graph / Twitter 社交分享封面图 | 1200×630（1.91:1 JPG/PNG） |
 
-> 隐私提示：`src/data/profile.ts` 仅保留 `@ljbclannad` 开发者标识与联系邮箱（`ljbclannad@gmail.com`），不公开真实姓名与手机号。
+> 隐私提示：仓库与站点仅保留 `@ljbclannad` 开发者标识与联系邮箱（`ljbclannad@gmail.com`），不公开真实姓名与手机号。
 
 ## Cloudflare 部署配置
 

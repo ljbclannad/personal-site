@@ -15,73 +15,66 @@ export interface SocialLink {
   external: boolean;
 }
 
-export interface SystemSpecRow {
-  key: string;
+export interface SnapshotMetric {
+  id: string;
   value: string;
+  label: string;
+  accent?: "neutral" | "blue" | "emerald";
 }
 
 export interface Profile {
   brand: string;
   handle: string;
+  statusLine: string;
   headline: string;
   location: string;
-  tagline: string;
   yearsOfExperience: number;
   bio: string;
   /**
-   * 公开联系邮箱（严格不包含手机号等其他个人敏感信息）。
+   * 公开联系邮箱（严格不包含真实姓名、手机号等个人敏感信息）。
    */
   email: string;
-  avatar: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-  };
-  focusAreas: Array<{
-    label: string;
-    detail: string;
-  }>;
-  systemSpecs: SystemSpecRow[];
+  metrics: SnapshotMetric[];
+  coreStackPills: string[];
   links: SocialLink[];
 }
 
 export const profile: Profile = {
   brand: "LJB.DEV",
   handle: "@ljbclannad",
-  headline: "Java 后端与 AI Agent 工程师",
+  statusLine: "杭州 · 8 年 Java 后端 & AI Agent 工程师",
+  headline: "构建高可靠后端系统，与可评测的 AI Agent 产品",
   location: "杭州",
-  tagline: "@ljbclannad · 杭州 · 8 年后端与 AI 工程实践",
   yearsOfExperience: 8,
-  bio: "深耕 Java 后端架构、高可靠异步系统与 Spring AI / ReAct Agent 工程落地；长期聚焦医疗与企业级核心链路，关注事务一致性、权限治理、数据库迁移核查与可观测回归评测。",
+  bio: "深耕 Java 后端架构、高可靠异步系统与 Spring AI / ReAct Agent 工程落地；近期围绕开发者信息流与大模型迭代回归，独立交付了 eval-lens 与 Fathom 两款在线 AI 工具。",
   email: "ljbclannad@gmail.com",
-  avatar: {
-    src: "/images/avatar-pixel.png",
-    alt: "@ljbclannad 的像素风头像，佩戴眼镜、身穿深绿色毛衣",
-    width: 1024,
-    height: 1024,
-  },
-  focusAreas: [
+  metrics: [
     {
-      label: "后端架构",
-      detail: "Outbox 异步治理 / 幂等补偿 / 多端动态权限",
+      id: "years",
+      value: "8+ 年",
+      label: "后端与分布式架构",
+      accent: "neutral",
     },
     {
-      label: "AI Agent",
-      detail: "Spring AI / ReAct 编排 / HITL 恢复 / Eval",
+      id: "products",
+      value: "2 款",
+      label: "线上 AI 工程产品",
+      accent: "neutral",
     },
     {
-      label: "数据与迁移",
-      detail: "MySQL ↔ 崖山核查 / 慢 SQL 治理 / Redis 快照",
+      id: "fathom",
+      value: "54 / 54",
+      label: "Fathom 源全绿运行",
+      accent: "emerald",
+    },
+    {
+      id: "eval",
+      value: "20 × 3",
+      label: "Eval 回归基准集",
+      accent: "blue",
     },
   ],
-  systemSpecs: [
-    { key: "CORE", value: "Java · Spring Boot 3 / Cloud" },
-    { key: "ASYNC", value: "Outbox 状态机 · 幂等与补偿" },
-    { key: "AGENT", value: "Spring AI · ReAct · HITL · Eval" },
-    { key: "DATA", value: "MySQL ↔ 崖山 · Redis · RabbitMQ" },
-    { key: "BASE", value: "杭州 · 8 Years Backend Engineering" },
-  ],
+  coreStackPills: ["Java 21", "Spring Boot 3", "Spring AI", "pgvector"],
   links: [
     {
       id: "github",
