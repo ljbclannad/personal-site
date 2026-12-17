@@ -17,7 +17,7 @@ LJB.DEV（`@ljbclannad`）的个人工程主页 — 采用现代 **Modern Bento 
 - **内容与数据分层**：
   - `src/data/profile.ts`：开发者标识、工程快照指标与公开联系邮箱（严格不公开真实姓名与手机号）
   - `src/data/projects.ts`：在线 AI 产品（`eval-lens`、`Fathom`）与公开开源项目列表（支持类别筛选与 URL 参数同步）
-  - `src/data/experience.ts`：代表性工程实践、技术栈矩阵、工作经历与教育背景
+  - `src/data/experience.ts`：代表性工程实践与技术栈矩阵
   - `src/data/notes.ts`：工程架构笔记（通过 `generateStaticParams` 静态导出为 `/notes/[slug]/`）
 
 ## 本地开发
