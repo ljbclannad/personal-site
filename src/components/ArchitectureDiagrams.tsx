@@ -5,11 +5,11 @@ interface DiagramNodeProps {
   h: number;
   title: string;
   sub: string;
-  tone?: "default" | "primary" | "warm" | "info";
+  tone?: "default" | "blue" | "emerald" | "amber";
   compact?: boolean;
 }
 
-function PixelNode({
+function StudioNode({
   x,
   y,
   w,
@@ -20,81 +20,60 @@ function PixelNode({
   compact = false,
 }: DiagramNodeProps) {
   const fill =
-    tone === "primary"
-      ? "var(--diagram-node-accent-bg)"
-      : tone === "warm"
-        ? "var(--diagram-node-warm-bg)"
-        : tone === "info"
-          ? "var(--diagram-node-info-bg)"
+    tone === "emerald"
+      ? "var(--diagram-node-emerald-bg)"
+      : tone === "blue"
+        ? "var(--diagram-node-blue-bg)"
+        : tone === "amber"
+          ? "var(--diagram-node-amber-bg)"
           : "var(--diagram-node-bg)";
   const stroke =
-    tone === "primary"
-      ? "var(--accent-primary)"
-      : tone === "warm"
-        ? "var(--diagram-node-warm-stroke)"
-        : tone === "info"
-          ? "var(--diagram-node-info-stroke)"
+    tone === "emerald"
+      ? "var(--diagram-node-emerald-stroke)"
+      : tone === "blue"
+        ? "var(--diagram-node-blue-stroke)"
+        : tone === "amber"
+          ? "var(--diagram-node-amber-stroke)"
           : "var(--diagram-node-border)";
-  const dotFill =
-    tone === "primary"
-      ? "var(--accent-primary)"
-      : tone === "warm"
-        ? "var(--diagram-node-warm-stroke)"
-        : tone === "info"
-          ? "var(--diagram-node-info-stroke)"
-          : "var(--diagram-line)";
+  const subColor =
+    tone === "emerald"
+      ? "var(--accent-emerald)"
+      : tone === "blue"
+        ? "var(--accent-blue)"
+        : tone === "amber"
+          ? "var(--accent-amber)"
+          : "var(--ink-muted)";
 
   const cx = x + w / 2;
-  const subY = y + (compact ? 17 : 20);
+  const subY = y + (compact ? 18 : 21);
   const titleY = y + (compact ? 37 : 42);
 
   return (
     <g>
-      {/* Subtle 1.5px pixel drop offset */}
-      <rect
-        x={x + 1.5}
-        y={y + 1.5}
-        width={w}
-        height={h}
-        fill="var(--diagram-node-shadow)"
-        shapeRendering="crispEdges"
-      />
-      {/* Main pixel node with crisp 1px harmonized stroke */}
       <rect
         x={x}
         y={y}
         width={w}
         height={h}
+        rx={10}
         fill={fill}
         stroke={stroke}
-        strokeWidth="1"
-        shapeRendering="crispEdges"
+        strokeWidth="1.2"
       />
-      {/* Corner pixel accent */}
-      <rect
-        x={x + 4}
-        y={y + 4}
-        width="4"
-        height="4"
-        fill={dotFill}
-        shapeRendering="crispEdges"
-      />
-      {/* Mono sub-label */}
       <text
         x={cx}
         y={subY}
         textAnchor="middle"
-        fill={tone === "default" ? "var(--ink-secondary)" : stroke}
+        fill={subColor}
         style={{
           fontFamily: "var(--font-mono)",
           fontSize: compact ? "8.5px" : "9.5px",
           fontWeight: 600,
-          letterSpacing: "0.04em",
+          letterSpacing: "0.03em",
         }}
       >
         {sub}
       </text>
-      {/* Primary Chinese / mixed label */}
       <text
         x={cx}
         y={titleY}
@@ -103,7 +82,7 @@ function PixelNode({
         style={{
           fontFamily: "var(--font-sans)",
           fontSize: compact ? "11.5px" : "12.5px",
-          fontWeight: 700,
+          fontWeight: 600,
         }}
       >
         {title}
@@ -112,51 +91,57 @@ function PixelNode({
   );
 }
 
-function PixelArrowRight({
+function FlowArrowRight({
   x1,
   x2,
   y,
-  accent = false,
+  accent,
 }: {
   x1: number;
   x2: number;
   y: number;
-  accent?: boolean;
+  accent?: "blue" | "emerald";
 }) {
-  const color = accent ? "var(--accent-primary)" : "var(--diagram-line)";
+  const color =
+    accent === "blue"
+      ? "var(--accent-blue)"
+      : accent === "emerald"
+        ? "var(--accent-emerald)"
+        : "var(--diagram-line)";
   return (
-    <g shapeRendering="crispEdges">
-      <rect x={x1} y={y - 1} width={Math.max(2, x2 - x1 - 5)} height="2" fill={color} />
-      <rect x={x2 - 6} y={y - 3} width="2" height="6" fill={color} />
-      <rect x={x2 - 4} y={y - 2} width="2" height="4" fill={color} />
-      <rect x={x2 - 2} y={y - 1} width="2" height="2" fill={color} />
+    <g fill="none" stroke={color} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <line x1={x1} y1={y} x2={x2 - 2} y2={y} />
+      <path d={`M ${x2 - 6} ${y - 3.5} L ${x2 - 1} ${y} L ${x2 - 6} ${y + 3.5}`} />
     </g>
   );
 }
 
-function PixelArrowLeft({
+function FlowArrowLeft({
   x1,
   x2,
   y,
-  accent = false,
+  accent,
 }: {
   x1: number;
   x2: number;
   y: number;
-  accent?: boolean;
+  accent?: "blue" | "emerald";
 }) {
-  const color = accent ? "var(--accent-primary)" : "var(--diagram-line)";
+  const color =
+    accent === "blue"
+      ? "var(--accent-blue)"
+      : accent === "emerald"
+        ? "var(--accent-emerald)"
+        : "var(--diagram-line)";
   return (
-    <g shapeRendering="crispEdges">
-      <rect x={x1 + 5} y={y - 1} width={Math.max(2, x2 - x1 - 5)} height="2" fill={color} />
-      <rect x={x1 + 4} y={y - 3} width="2" height="6" fill={color} />
-      <rect x={x1 + 2} y={y - 2} width="2" height="4" fill={color} />
-      <rect x={x1} y={y - 1} width="2" height="2" fill={color} />
+    <g fill="none" stroke={color} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <line x1={x1 + 2} y1={y} x2={x2} y2={y} />
+      <path d={`M ${x1 + 6} ${y - 3.5} L ${x1 + 1} ${y} L ${x1 + 6} ${y + 3.5}`} />
     </g>
   );
 }
 
-function PixelArrowBidirectionalH({
+function FlowArrowBidirectionalH({
   x1,
   x2,
   y,
@@ -165,45 +150,42 @@ function PixelArrowBidirectionalH({
   x2: number;
   y: number;
 }) {
-  const color = "var(--accent-warm)";
+  const color = "var(--accent-amber)";
   return (
-    <g shapeRendering="crispEdges">
-      <rect x={x1 + 5} y={y - 1} width={Math.max(2, x2 - x1 - 10)} height="2" fill={color} />
-      {/* Left pixel head */}
-      <rect x={x1 + 4} y={y - 3} width="2" height="6" fill={color} />
-      <rect x={x1 + 2} y={y - 2} width="2" height="4" fill={color} />
-      <rect x={x1} y={y - 1} width="2" height="2" fill={color} />
-      {/* Right pixel head */}
-      <rect x={x2 - 6} y={y - 3} width="2" height="6" fill={color} />
-      <rect x={x2 - 4} y={y - 2} width="2" height="4" fill={color} />
-      <rect x={x2 - 2} y={y - 1} width="2" height="2" fill={color} />
+    <g fill="none" stroke={color} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <line x1={x1 + 2} y1={y} x2={x2 - 2} y2={y} />
+      <path d={`M ${x1 + 6} ${y - 3.5} L ${x1 + 1} ${y} L ${x1 + 6} ${y + 3.5}`} />
+      <path d={`M ${x2 - 6} ${y - 3.5} L ${x2 - 1} ${y} L ${x2 - 6} ${y + 3.5}`} />
     </g>
   );
 }
 
-function PixelArrowDown({
+function FlowArrowDown({
   x,
   y1,
   y2,
-  accent = false,
+  accent,
 }: {
   x: number;
   y1: number;
   y2: number;
-  accent?: boolean;
+  accent?: "blue" | "emerald";
 }) {
-  const color = accent ? "var(--accent-primary)" : "var(--diagram-line)";
+  const color =
+    accent === "blue"
+      ? "var(--accent-blue)"
+      : accent === "emerald"
+        ? "var(--accent-emerald)"
+        : "var(--diagram-line)";
   return (
-    <g shapeRendering="crispEdges">
-      <rect x={x - 1} y={y1} width="2" height={Math.max(2, y2 - y1 - 5)} fill={color} />
-      <rect x={x - 3} y={y2 - 6} width="6" height="2" fill={color} />
-      <rect x={x - 2} y={y2 - 4} width="4" height="2" fill={color} />
-      <rect x={x - 1} y={y2 - 2} width="2" height="2" fill={color} />
+    <g fill="none" stroke={color} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <line x1={x} y1={y1} x2={x} y2={y2 - 2} />
+      <path d={`M ${x - 3.5} ${y2 - 6} L ${x} ${y2 - 1} L ${x + 3.5} ${y2 - 6}`} />
     </g>
   );
 }
 
-function PixelArrowBidirectionalV({
+function FlowArrowBidirectionalV({
   x,
   y1,
   y2,
@@ -212,18 +194,12 @@ function PixelArrowBidirectionalV({
   y1: number;
   y2: number;
 }) {
-  const color = "var(--accent-warm)";
+  const color = "var(--accent-amber)";
   return (
-    <g shapeRendering="crispEdges">
-      <rect x={x - 1} y={y1 + 5} width="2" height={Math.max(2, y2 - y1 - 10)} fill={color} />
-      {/* Top head */}
-      <rect x={x - 3} y={y1 + 4} width="6" height="2" fill={color} />
-      <rect x={x - 2} y={y1 + 2} width="4" height="2" fill={color} />
-      <rect x={x - 1} y={y1} width="2" height="2" fill={color} />
-      {/* Bottom head */}
-      <rect x={x - 3} y={y2 - 6} width="6" height="2" fill={color} />
-      <rect x={x - 2} y={y2 - 4} width="4" height="2" fill={color} />
-      <rect x={x - 1} y={y2 - 2} width="2" height="2" fill={color} />
+    <g fill="none" stroke={color} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <line x1={x} y1={y1 + 2} x2={x} y2={y2 - 2} />
+      <path d={`M ${x - 3.5} ${y1 + 6} L ${x} ${y1 + 1} L ${x + 3.5} ${y1 + 6}`} />
+      <path d={`M ${x - 3.5} ${y2 - 6} L ${x} ${y2 - 1} L ${x + 3.5} ${y2 - 6}`} />
     </g>
   );
 }
@@ -234,140 +210,135 @@ function DoctorAgentDiagram() {
     <div
       role="img"
       aria-labelledby={titleId}
-      className="border-b border-[var(--border-subtle)] bg-[var(--diagram-bg)] px-3 py-3 sm:px-5 sm:py-4"
+      className="border-b border-[var(--border-divider)] bg-[var(--diagram-bg)] px-4 py-4 sm:px-6"
     >
-      <div className="mb-2 flex items-center justify-between gap-2">
+      <div className="mb-2.5 flex items-center justify-between gap-2">
         <span
           id={titleId}
           translate="no"
-          className="font-mono text-[10.5px] font-semibold tracking-wider text-[var(--ink-secondary)]"
+          className="font-mono text-[11px] font-medium text-[var(--ink-muted)]"
         >
-          FLOW.01 · REACT AGENT &amp; HITL PIPELINE
+          ReAct Agent &amp; HITL Pipeline
         </span>
         <span
           translate="no"
-          className="hidden font-mono text-[10px] text-[var(--accent-primary)] sm:inline"
+          className="hidden font-mono text-[11px] text-[var(--accent-blue)] sm:inline"
         >
-          SPRING AI · GUARDRAIL
+          Spring AI · Guardrail
         </span>
       </div>
 
-      {/* Desktop / Tablet horizontal flow */}
+      {/* Desktop horizontal flow */}
       <svg
-        viewBox="0 0 940 86"
+        viewBox="0 0 940 84"
         className="hidden h-auto w-full sm:block"
         aria-hidden="true"
       >
-        <PixelNode x={6} y={14} w={100} h={56} sub="INPUT" title="患者对话" />
-        <PixelArrowRight x1={108} x2={130} y={42} />
+        <StudioNode x={4} y={14} w={102} h={56} sub="INPUT" title="患者对话" />
+        <FlowArrowRight x1={108} x2={130} y={42} />
 
-        <PixelNode x={132} y={14} w={100} h={56} sub="ROUTER" title="两级路由" />
-        <PixelArrowRight x1={234} x2={256} y={42} />
+        <StudioNode x={132} y={14} w={102} h={56} sub="ROUTER" title="两级路由" />
+        <FlowArrowRight x1={236} x2={258} y={42} />
 
-        <PixelNode
-          x={258}
+        <StudioNode
+          x={260}
           y={14}
-          w={132}
+          w={130}
           h={56}
           sub="SNAPSHOT"
           title="画像/记忆快照"
-          tone="info"
+          tone="blue"
         />
-        <PixelArrowRight x1={392} x2={414} y={42} accent />
+        <FlowArrowRight x1={392} x2={414} y={42} accent="blue" />
 
-        <PixelNode
+        <StudioNode
           x={416}
           y={14}
           w={140}
           h={56}
           sub="ORCHESTRATE"
           title="ReAct 工具编排"
-          tone="primary"
+          tone="emerald"
         />
-        <PixelArrowBidirectionalH x1={558} x2={586} y={42} />
+        <FlowArrowBidirectionalH x1={558} x2={586} y={42} />
 
-        <PixelNode
+        <StudioNode
           x={588}
           y={14}
           w={136}
           h={56}
           sub="SUSPEND · RESUME"
           title="HITL 挂起恢复"
-          tone="warm"
+          tone="amber"
         />
-        <PixelArrowRight x1={726} x2={748} y={42} accent />
+        <FlowArrowRight x1={726} x2={748} y={42} accent="emerald" />
 
-        <PixelNode
+        <StudioNode
           x={750}
           y={14}
-          w={182}
+          w={186}
           h={56}
           sub="CANARY · EVAL"
           title="灰度熔断 / Eval 评测"
-          tone="primary"
+          tone="blue"
         />
       </svg>
 
-      {/* Mobile serpentine flow (zero clipping, readable text) */}
+      {/* Mobile serpentine flow */}
       <svg
         viewBox="0 0 340 226"
         className="block h-auto w-full sm:hidden"
         aria-hidden="true"
       >
-        {/* Row 1: L -> R */}
-        <PixelNode x={6} y={8} w={146} h={50} sub="INPUT" title="患者对话" compact />
-        <PixelArrowRight x1={154} x2={184} y={33} />
-        <PixelNode x={186} y={8} w={146} h={50} sub="ROUTER" title="两级路由" compact />
+        <StudioNode x={6} y={8} w={146} h={50} sub="INPUT" title="患者对话" compact />
+        <FlowArrowRight x1={154} x2={184} y={33} />
+        <StudioNode x={186} y={8} w={146} h={50} sub="ROUTER" title="两级路由" compact />
 
-        {/* Down on right */}
-        <PixelArrowDown x={259} y1={60} y2={84} />
+        <FlowArrowDown x={259} y1={60} y2={84} />
 
-        {/* Row 2: R -> L */}
-        <PixelNode
+        <StudioNode
           x={186}
           y={86}
           w={146}
           h={50}
           sub="SNAPSHOT"
           title="画像/记忆快照"
-          tone="info"
+          tone="blue"
           compact
         />
-        <PixelArrowLeft x1={154} x2={184} y={111} accent />
-        <PixelNode
+        <FlowArrowLeft x1={154} x2={184} y={111} accent="blue" />
+        <StudioNode
           x={6}
           y={86}
           w={146}
           h={50}
           sub="ORCHESTRATE"
           title="ReAct 工具编排"
-          tone="primary"
+          tone="emerald"
           compact
         />
 
-        {/* Bidirectional down on left */}
-        <PixelArrowBidirectionalV x={79} y1={138} y2={164} />
+        <FlowArrowBidirectionalV x={79} y1={138} y2={164} />
 
-        {/* Row 3: L -> R */}
-        <PixelNode
+        <StudioNode
           x={6}
           y={166}
           w={146}
           h={50}
           sub="HUMAN LOOP"
           title="HITL 挂起恢复"
-          tone="warm"
+          tone="amber"
           compact
         />
-        <PixelArrowRight x1={154} x2={184} y={191} accent />
-        <PixelNode
+        <FlowArrowRight x1={154} x2={184} y={191} accent="emerald" />
+        <StudioNode
           x={186}
           y={166}
           w={146}
           h={50}
           sub="CANARY · EVAL"
           title="灰度熔断 / Eval 评测"
-          tone="primary"
+          tone="blue"
           compact
         />
       </svg>
@@ -381,82 +352,82 @@ function DynamicRbacDiagram() {
     <div
       role="img"
       aria-labelledby={titleId}
-      className="border-b border-[var(--border-subtle)] bg-[var(--diagram-bg)] px-3 py-3 sm:px-5 sm:py-4"
+      className="border-b border-[var(--border-divider)] bg-[var(--diagram-bg)] px-4 py-4 sm:px-6"
     >
-      <div className="mb-2 flex items-center justify-between gap-2">
+      <div className="mb-2.5 flex items-center justify-between gap-2">
         <span
           id={titleId}
           translate="no"
-          className="font-mono text-[10.5px] font-semibold tracking-wider text-[var(--ink-secondary)]"
+          className="font-mono text-[11px] font-medium text-[var(--ink-muted)]"
         >
-          FLOW.02 · MULTI-DIMENSIONAL DYNAMIC RBAC
+          Multi-Dimensional Dynamic RBAC
         </span>
         <span
           translate="no"
-          className="hidden font-mono text-[10px] text-[var(--accent-primary)] sm:inline"
+          className="hidden font-mono text-[11px] text-[var(--accent-emerald)] sm:inline"
         >
-          VERSIONED SNAPSHOT
+          Versioned Snapshot
         </span>
       </div>
 
-      {/* Desktop / Tablet horizontal flow */}
+      {/* Desktop horizontal flow */}
       <svg
-        viewBox="0 0 940 98"
+        viewBox="0 0 940 100"
         className="hidden h-auto w-full sm:block"
         aria-hidden="true"
       >
-        <PixelNode x={8} y={12} w={156} h={56} sub="ORG · DEPT · POST" title="机构/科室/岗位" />
-        <PixelArrowRight x1={166} x2={198} y={40} />
+        <StudioNode x={6} y={12} w={156} h={56} sub="ORG · DEPT · POST" title="机构/科室/岗位" />
+        <FlowArrowRight x1={164} x2={198} y={40} />
 
-        <PixelNode
+        <StudioNode
           x={200}
           y={12}
           w={156}
           h={56}
           sub="SCOPE CHECK"
           title="交集范围校验"
-          tone="warm"
+          tone="amber"
         />
-        <PixelArrowRight x1={358} x2={390} y={40} />
+        <FlowArrowRight x1={358} x2={390} y={40} />
 
-        <PixelNode
+        <StudioNode
           x={392}
           y={12}
           w={156}
           h={56}
           sub="TXN VERSION++"
           title="事务递增版本"
-          tone="info"
+          tone="blue"
         />
-        <PixelArrowRight x1={550} x2={582} y={40} accent />
+        <FlowArrowRight x1={550} x2={582} y={40} accent="emerald" />
 
-        <PixelNode
+        <StudioNode
           x={584}
           y={12}
           w={156}
           h={56}
           sub="CACHE TOKEN"
           title="Redis 权限快照"
-          tone="primary"
+          tone="emerald"
         />
-        <PixelArrowRight x1={742} x2={774} y={40} accent />
+        <FlowArrowRight x1={742} x2={774} y={40} accent="emerald" />
 
-        <PixelNode x={776} y={12} w={156} h={56} sub="LAZY REBUILD" title="过期无感重算" />
+        <StudioNode x={776} y={12} w={158} h={56} sub="LAZY REBUILD" title="过期无感重算" />
 
-        {/* Subtle dashed refresh loop back to Redis snapshot */}
+        {/* Smooth dashed refresh loop back to Redis snapshot */}
         <path
-          d="M 854 70 L 854 88 L 662 88 L 662 72"
+          d="M 854 70 L 854 84 Q 854 90 848 90 L 668 90 Q 662 90 662 84 L 662 72"
           fill="none"
-          stroke="var(--accent-primary)"
-          strokeWidth="1"
+          stroke="var(--accent-emerald)"
+          strokeWidth="1.2"
           strokeDasharray="4 3"
-          opacity="0.7"
+          opacity="0.72"
         />
         <text
           x={758}
-          y={84}
+          y={85}
           textAnchor="middle"
-          fill="var(--accent-primary)"
+          fill="var(--accent-emerald)"
           style={{
             fontFamily: "var(--font-mono)",
             fontSize: "8.5px",
@@ -473,7 +444,7 @@ function DynamicRbacDiagram() {
         className="block h-auto w-full sm:hidden"
         aria-hidden="true"
       >
-        <PixelNode
+        <StudioNode
           x={6}
           y={8}
           w={146}
@@ -482,45 +453,45 @@ function DynamicRbacDiagram() {
           title="机构/科室/岗位"
           compact
         />
-        <PixelArrowRight x1={154} x2={184} y={33} />
-        <PixelNode
+        <FlowArrowRight x1={154} x2={184} y={33} />
+        <StudioNode
           x={186}
           y={8}
           w={146}
           h={50}
           sub="SCOPE CHECK"
           title="交集范围校验"
-          tone="warm"
+          tone="amber"
           compact
         />
 
-        <PixelArrowDown x={259} y1={60} y2={84} />
+        <FlowArrowDown x={259} y1={60} y2={84} />
 
-        <PixelNode
+        <StudioNode
           x={186}
           y={86}
           w={146}
           h={50}
           sub="TXN VERSION++"
           title="事务递增版本"
-          tone="info"
+          tone="blue"
           compact
         />
-        <PixelArrowLeft x1={154} x2={184} y={111} accent />
-        <PixelNode
+        <FlowArrowLeft x1={154} x2={184} y={111} accent="emerald" />
+        <StudioNode
           x={6}
           y={86}
           w={146}
           h={50}
           sub="CACHE TOKEN"
           title="Redis 权限快照"
-          tone="primary"
+          tone="emerald"
           compact
         />
 
-        <PixelArrowDown x={79} y1={138} y2={164} accent />
+        <FlowArrowDown x={79} y1={138} y2={164} accent="emerald" />
 
-        <PixelNode
+        <StudioNode
           x={6}
           y={166}
           w={326}
@@ -540,67 +511,67 @@ function ReliableAsyncDiagram() {
     <div
       role="img"
       aria-labelledby={titleId}
-      className="border-b border-[var(--border-subtle)] bg-[var(--diagram-bg)] px-3 py-3 sm:px-5 sm:py-4"
+      className="border-b border-[var(--border-divider)] bg-[var(--diagram-bg)] px-4 py-4 sm:px-6"
     >
-      <div className="mb-2 flex items-center justify-between gap-2">
+      <div className="mb-2.5 flex items-center justify-between gap-2">
         <span
           id={titleId}
           translate="no"
-          className="font-mono text-[10.5px] font-semibold tracking-wider text-[var(--ink-secondary)]"
+          className="font-mono text-[11px] font-medium text-[var(--ink-muted)]"
         >
-          FLOW.03 · OUTBOX &amp; IDEMPOTENT RECOVERY
+          Outbox &amp; Idempotent Recovery
         </span>
         <span
           translate="no"
-          className="hidden font-mono text-[10px] text-[var(--accent-primary)] sm:inline"
+          className="hidden font-mono text-[11px] text-[var(--accent-emerald)] sm:inline"
         >
-          AT-LEAST-ONCE · DLQ
+          At-Least-Once · DLQ
         </span>
       </div>
 
-      {/* Desktop / Tablet horizontal flow */}
+      {/* Desktop horizontal flow */}
       <svg
-        viewBox="0 0 940 86"
+        viewBox="0 0 940 84"
         className="hidden h-auto w-full sm:block"
         aria-hidden="true"
       >
-        <PixelNode
-          x={10}
+        <StudioNode
+          x={6}
           y={14}
-          w={198}
+          w={200}
           h={56}
           sub="LOCAL TXN COMMIT"
           title="主事务 + Outbox"
-          tone="primary"
+          tone="emerald"
         />
-        <PixelArrowRight x1={210} x2={248} y={42} accent />
+        <FlowArrowRight x1={208} x2={248} y={42} accent="emerald" />
 
-        <PixelNode
+        <StudioNode
           x={250}
           y={14}
-          w={198}
+          w={200}
           h={56}
           sub="CAS LEASE + VER"
           title="状态机乐观抢占"
-          tone="info"
+          tone="blue"
         />
-        <PixelArrowRight x1={450} x2={488} y={42} />
+        <FlowArrowRight x1={452} x2={490} y={42} />
 
-        <PixelNode
-          x={490}
+        <StudioNode
+          x={492}
           y={14}
           w={204}
           h={56}
           sub="BACKOFF · RECONCILE"
           title="退避重试 / 定时查单"
-          tone="warm"
+          tone="amber"
         />
-        <PixelArrowRight x1={696} x2={734} y={42} />
+        <FlowArrowRight x1={698} x2={736} y={42} />
 
-        <PixelNode
-          x={736}
+        <StudioNode
+          x={738}
           y={14}
-          w={194}
+          w={196}
           h={56}
           sub="DLQ · MANUAL REPLAY"
           title="人工治理兜底"
@@ -613,42 +584,42 @@ function ReliableAsyncDiagram() {
         className="block h-auto w-full sm:hidden"
         aria-hidden="true"
       >
-        <PixelNode
+        <StudioNode
           x={6}
           y={8}
           w={146}
           h={50}
           sub="LOCAL TXN"
           title="主事务 + Outbox"
-          tone="primary"
+          tone="emerald"
           compact
         />
-        <PixelArrowRight x1={154} x2={184} y={33} accent />
-        <PixelNode
+        <FlowArrowRight x1={154} x2={184} y={33} accent="emerald" />
+        <StudioNode
           x={186}
           y={8}
           w={146}
           h={50}
           sub="CAS LEASE"
           title="状态机乐观抢占"
-          tone="info"
+          tone="blue"
           compact
         />
 
-        <PixelArrowDown x={259} y1={60} y2={86} />
+        <FlowArrowDown x={259} y1={60} y2={86} />
 
-        <PixelNode
+        <StudioNode
           x={186}
           y={88}
           w={146}
           h={50}
           sub="BACKOFF · QUERY"
           title="退避重试 / 定时查单"
-          tone="warm"
+          tone="amber"
           compact
         />
-        <PixelArrowLeft x1={154} x2={184} y={113} />
-        <PixelNode
+        <FlowArrowLeft x1={154} x2={184} y={113} />
+        <StudioNode
           x={6}
           y={88}
           w={146}

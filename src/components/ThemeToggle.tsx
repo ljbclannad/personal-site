@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PixelMoonIcon, PixelSunIcon } from "@/components/PixelIcons";
+import { MoonIcon, SunIcon } from "@/components/StudioIcons";
 
 type Theme = "light" | "dark";
 
@@ -14,7 +14,7 @@ function applyTheme(theme: Theme) {
   root.style.colorScheme = isDark ? "dark" : "light";
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", isDark ? "#10141C" : "#ffffff");
+    meta.setAttribute("content", isDark ? "#09090B" : "#FAFAFA");
   }
 }
 
@@ -62,19 +62,19 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={isDark ? "切换到浅色极简模式" : "切换到深色工作台模式"}
+      aria-label={isDark ? "切换到浅色模式" : "切换到深色模式"}
       aria-pressed={isDark}
-      className="pixel-btn pixel-btn-secondary px-2.5 py-1.5 text-xs font-medium"
+      className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--ink-secondary)] transition-[background-color,color,border-color] duration-150 hover:border-[var(--border-hover)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--ink-primary)] cursor-pointer"
     >
-      <span className="text-[var(--accent-warm)]" aria-hidden="true">
+      <span className="text-[var(--ink-primary)]" aria-hidden="true">
         {isDark ? (
-          <PixelSunIcon className="w-3.5 h-3.5" />
+          <SunIcon className="h-3.5 w-3.5" />
         ) : (
-          <PixelMoonIcon className="w-3.5 h-3.5" />
+          <MoonIcon className="h-3.5 w-3.5" />
         )}
       </span>
-      <span className="font-[family-name:var(--font-pixel)] text-[11px] tracking-wide">
-        {theme === null ? "THEME" : isDark ? "LIGHT" : "DARK"}
+      <span className="hidden sm:inline">
+        {theme === null ? "主题" : isDark ? "浅色" : "深色"}
       </span>
     </button>
   );

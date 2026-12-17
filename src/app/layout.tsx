@@ -1,7 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Silkscreen } from "next/font/google";
+import { Inter, JetBrains_Mono, Noto_Sans_SC } from "next/font/google";
 import { SITE_URL } from "@/data/profile";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const notoSansSC = Noto_Sans_SC({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-noto-sans-sc",
+});
 
 const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -10,16 +24,9 @@ const jetBrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
 });
 
-const silkscreen = Silkscreen({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-  variable: "--font-silkscreen",
-});
-
-const siteTitle = "LJB.DEV (@ljbclannad) — Java 后端 & AI Agent 工程笔记与作品";
+const siteTitle = "LJB.DEV (@ljbclannad) — Java 后端 & AI Agent 产品与工程实践";
 const siteDescription =
-  "杭州 8 年 Java 后端与 AI Agent 应用开发工程师，专注 Java 后端架构、Outbox 高可靠异步系统、Spring AI / ReAct Agent 编排与数据库迁移核查。";
+  "杭州 8 年 Java 后端与 AI Agent 工程师，专注高可靠异步系统、Spring AI / ReAct Agent 编排与评测回归，独立交付 eval-lens 与 Fathom 两款在线 AI 工程工具。";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -33,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: siteTitle,
     description:
-      "深耕 Java 后端架构、高可靠异步系统与 Spring AI / ReAct Agent 工程落地。",
+      "构建高可靠后端系统，与可评测的 AI Agent 产品。独立交付 eval-lens 与 Fathom。",
     url: "/",
     siteName: "LJB.DEV",
     type: "website",
@@ -43,7 +50,7 @@ export const metadata: Metadata = {
         url: "/images/og-cover.jpg",
         width: 1200,
         height: 630,
-        alt: "LJB.DEV — Java 后端 & AI Agent 系统工程主页",
+        alt: "LJB.DEV — Java Backend & AI Agent Systems",
       },
     ],
   },
@@ -51,7 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description:
-      "深耕 Java 后端架构、高可靠异步系统与 Spring AI / ReAct Agent 工程落地。",
+      "构建高可靠后端系统，与可评测的 AI Agent 产品。独立交付 eval-lens 与 Fathom。",
     images: ["/images/og-cover.jpg"],
   },
 };
@@ -60,8 +67,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#10141C" },
+    { media: "(prefers-color-scheme: light)", color: "#FAFAFA" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
   ],
 };
 
@@ -76,7 +83,7 @@ const themeInitScript = `
     root.style.colorScheme = isDark ? "dark" : "light";
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute("content", isDark ? "#10141C" : "#ffffff");
+      meta.setAttribute("content", isDark ? "#09090B" : "#FAFAFA");
     }
   } catch (e) {}
 })();
@@ -91,25 +98,16 @@ export default function RootLayout({
     <html
       lang="zh-CN"
       suppressHydrationWarning
-      className={`${jetBrainsMono.variable} ${silkscreen.variable}`}
+      className={`${inter.variable} ${notoSansSC.variable} ${jetBrainsMono.variable}`}
     >
       <head>
-        <meta name="theme-color" content="#ffffff" />
-        <link
-          rel="preconnect"
-          href="https://cdn.jsdelivr.net"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css"
-        />
+        <meta name="theme-color" content="#FAFAFA" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 pixel-btn pixel-btn-primary px-3 py-2 text-sm font-medium"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 studio-btn studio-btn-primary rounded-full px-4 py-2 text-sm font-medium"
         >
           跳到正文内容
         </a>
